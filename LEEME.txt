@@ -1,0 +1,23 @@
+Plantilla RRHH (HTML + CSS + un archivo JS de seguridad)
+
+1. Abra index.html (lleva al login).
+2. Estilos: css/style.css. Seguridad de demostración: js/seguridad.js.
+
+GESTION DE VACACIONES (vacaciones.html)
+Permite registrar solicitudes, calcular dias habiles de lunes a viernes, aprobar o rechazar solicitudes y consultar el historial por trabajador. El bono se ingresa manualmente como monto referencial; los feriados no se descuentan automaticamente. Los datos se guardan en localStorage del navegador y no se sincronizan entre usuarios ni con un servidor.
+
+HISTORIAL DE REPORTES (reportes.html)
+Los reportes generados quedan en el historial con estado, autor, fechas y contador de descargas. Los archivos se pueden volver a descargar durante 30 dias; al vencer el plazo, la descarga queda deshabilitada. La demostracion conserva datos y metadatos en localStorage del navegador.
+
+CUENTAS DE DEMOSTRACION (login.html)
+  admin@empresa.com       Admin2026!     ADMIN (todos los permisos)
+  rrhh@empresa.com        Rrhh2026!      RRHH
+  supervisor@empresa.com  Super2026!     SUPERVISOR
+  consulta@empresa.com    Consulta2026!  CONSULTA (solo lectura)
+  nuevo@empresa.com       Temporal1!     Primer acceso: cambio de clave + QR de Google Authenticator
+  Codigo de verificacion de demo: 123456 (tambien valen los codigos reales del QR de configurar-2fa.html)
+  Codigos de recuperacion de demo: ABCD-1234, EFGH-5678, JKLM-9012, NPQR-3456, STUV-7890
+
+IMPORTANTE: js/seguridad.js SIMULA sesion, permisos, 2FA y bitacora en el navegador. No es seguridad real.
+Su servidor debe validar sesion, permisos por modulo/accion, TOTP, codigos de recuperacion y registrar la auditoria.
+Antes de publicar: en js/seguridad.js ponga CFG.demo = false y quite USUARIOS/RECUP_DEMO.

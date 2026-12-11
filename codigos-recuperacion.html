@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Códigos de recuperación – RRHH</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth" data-publica data-requiere="pendiente-clave">
+<div class="auth-wrap">
+  <section class="auth-marca">
+    <div class="logo-g">RRHH ADMIN</div>
+    <h1>Gestión de recursos humanos en un solo lugar</h1>
+    <p>Empleados, asistencia, nómina, vacaciones y reclutamiento para nombre de la empresa.</p>
+  </section>
+  <section class="auth-form">
+    <div class="auth-caja ancha">
+      <h2>Guarde sus códigos de recuperación</h2>
+      <div class="alerta aviso">Si pierde su teléfono, estos códigos son la única forma de entrar. Cada uno sirve una sola vez. No los comparta.</div>
+      <ul class="codigos" id="lista-codigos"></ul>
+      <div class="botones"><button class="btn btn-m" type="button" id="copiar-codigos">Copiar</button><button class="btn btn-m" type="button" id="bajar-codigos">⭳ Descargar .txt</button></div>
+      <form class="validar" novalidate data-flujo="finalizar-2fa" style="margin-top:18px">
+        <label class="check"><input type="checkbox" name="guardado" required> Guardé mis códigos en un lugar seguro</label>
+        <button class="btn btn-p" type="submit" style="margin-top:10px">Continuar al sistema</button>
+      </form>
+    </div>
+    <div class="auth-pie">© 2026 NOMBRE DE LA EMPRESA · RRHH Admin v1.0</div>
+  </section>
+</div>
+<script src="js/seguridad.js"></script>
+</body>
+</html>

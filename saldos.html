@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saldos de vacaciones – RRHH</title>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("verificando")</script>
+</head>
+<body data-modulo="vacaciones" data-permiso-pagina="ver">
+<input type="checkbox" id="nav-toggle" aria-label="Abrir menú">
+<header class="topbar">
+  <label class="hamb" for="nav-toggle" title="Menú">☰</label>
+  <div class="logo">RRHH<span>&nbsp;ADMIN</span></div>
+  <div class="titulo"><strong>NOMBRE DE LA EMPRESA</strong><small>Sucursal principal</small></div>
+  <div class="usuario">
+    <a class="icono" href="mensajes.html" title="Mensajes">✉<span class="punto">3</span></a>
+    <a class="icono" href="notificaciones.html" title="Notificaciones">🔔<span class="punto">5</span></a>
+    <a class="icono" href="#" title="Favoritos">★</a>
+    <details class="perfil">
+      <summary>
+        <span class="quien"><span data-usuario-nombre>NOMBRE USUARIO</span><br><small data-usuario-rol>Administrador</small></span>
+        <span class="avatar" data-usuario-iniciales>NU</span>
+      </summary>
+      <div class="desplegable">
+        <div class="cabecera">
+          <span class="avatar grande" data-usuario-iniciales>NU</span>
+          <strong data-usuario-nombre>NOMBRE USUARIO</strong>
+          <small data-usuario-correo>Administrador · usuario@empresa.com</small>
+        </div>
+        <a href="perfil.html">👤 Mi perfil</a>
+        <a href="cambiar-clave.html">🔑 Cambiar contraseña</a>
+        <a href="cambiar-sucursal.html">🏢 Cambiar sucursal</a>
+        <a href="preferencias.html">⚙ Preferencias</a>
+        <a href="ayuda.html">❓ Ayuda</a>
+        <hr>
+        <a href="login.html" class="salir" data-salir>⏻ Cerrar sesión</a>
+      </div>
+    </details>
+  </div>
+</header>
+<label class="velo" for="nav-toggle"></label>
+
+<nav class="menu">
+<input type="search" placeholder="Búsqueda">
+<h6>Menú Principal</h6>
+<a href="tablero.html">Tablero</a>
+<details data-grupo><summary>Empleados</summary>
+<a href="empleados.html" data-modulo="empleados">Fichas de empleados</a>
+<a href="contratos.html" data-modulo="empleados">Contratos</a>
+<a href="documentos.html" data-modulo="empleados">Documentos</a>
+</details>
+<details data-grupo><summary>Organización</summary>
+<a href="departamentos.html" data-modulo="organizacion">Departamentos</a>
+<a href="cargos.html" data-modulo="organizacion">Cargos</a>
+<a href="sucursales.html" data-modulo="organizacion">Sucursales</a>
+</details>
+<details data-grupo><summary>Asistencia</summary>
+<a href="horarios.html" data-modulo="asistencia">Horarios y turnos</a>
+<a href="marcaciones.html" data-modulo="asistencia">Marcaciones</a>
+<a href="ausencias.html" data-modulo="asistencia">Ausencias</a>
+</details>
+<details data-grupo><summary>Nómina</summary>
+<a href="conceptos.html" data-modulo="nomina">Conceptos</a>
+<a href="calculo-nomina.html" data-modulo="nomina">Cálculo de nómina</a>
+<a href="recibos.html" data-modulo="nomina">Recibos de pago</a>
+<a href="prestaciones.html" data-modulo="nomina">Prestaciones</a>
+</details>
+<details open data-grupo><summary>Vacaciones y permisos</summary>
+<a href="solicitudes.html" data-modulo="vacaciones">Solicitudes</a>
+<a href="calendario.html" data-modulo="vacaciones">Calendario</a>
+<a href="saldos.html" class="activo" data-modulo="vacaciones">Saldos</a>
+</details>
+<details data-grupo><summary>Reclutamiento</summary>
+<a href="vacantes.html" data-modulo="reclutamiento">Vacantes</a>
+<a href="candidatos.html" data-modulo="reclutamiento">Candidatos</a>
+</details>
+<details data-grupo><summary>Desempeño y capacitación</summary>
+<a href="evaluaciones.html" data-modulo="capacitacion">Evaluaciones</a>
+<a href="cursos.html" data-modulo="capacitacion">Cursos</a>
+</details>
+<a href="reportes.html" data-modulo="reportes">Reportes</a>
+<details data-grupo><summary>Configuración</summary>
+<a href="usuarios.html" data-modulo="configuracion">Usuarios</a>
+<a href="perfiles.html" data-modulo="configuracion">Perfiles y permisos</a>
+<a href="auditoria.html" data-modulo="auditoria">Bitácora y auditoría</a>
+</details>
+<a class="salir-menu" href="login.html" data-salir>⏻ Cerrar sesión</a>
+</nav>
+
+<main>
+  <div class="migas"><a href="tablero.html">Inicio</a> / Vacaciones y permisos / <b>Saldos de vacaciones</b></div>
+  <div class="pagina-titulo"><h1>Saldos de vacaciones</h1><div></div></div>
+<section class="tarjeta">
+<div class="toolbar">
+<input class="campo buscar" type="search" placeholder="Buscar…">
+</div><div class="toolbar">
+<div class="fin"><a class="btn btn-s" href="#m-importar" data-permiso="crear">⭱ Importar</a><details class="exportar" data-permiso="ejecutar"><summary class="btn btn-s">⭳ Exportar ▾</summary><div class="exportar-menu"><a href="#" data-exportar="xlsx">Excel (.xlsx)</a><a href="#" data-exportar="csv">CSV (.csv)</a><a href="#" data-exportar="pdf">PDF / Imprimir</a></div></details></div>
+</div><div class="scroll"><table class="resp"><thead><tr>
+<th><a class="ord" href="#">Empleado<span>↕</span></a></th>
+<th class="num"><a class="ord" href="#">Días ganados<span>↕</span></a></th>
+<th class="num"><a class="ord" href="#">Días tomados<span>↕</span></a></th>
+<th class="num"><a class="ord" href="#">Días disponibles<span>↕</span></a></th>
+<th><a class="ord" href="#">Uso<span>↕</span></a></th>
+<th>Acciones</th>
+</tr></thead><tbody>
+<tr>
+<td data-label="Empleado">María Pérez</td>
+<td class="num" data-label="Días ganados">30</td>
+<td class="num" data-label="Días tomados">15</td>
+<td class="num" data-label="Días disponibles">15</td>
+<td data-label="Uso"><div class="barra"><i style="width:50%"></i></div></td>
+<td class="acc" data-label="Acciones"><a href="#m-ver-0" title="Ver" aria-label="Ver" data-permiso="ver">👁</a><a href="#m-edit-0" title="Editar" aria-label="Editar" data-permiso="actualizar">✎</a><a href="#m-del-0" title="Eliminar" aria-label="Eliminar" data-permiso="eliminar">🗑</a></td>
+</tr>
+<tr>
+<td data-label="Empleado">José Rodríguez</td>
+<td class="num" data-label="Días ganados">15</td>
+<td class="num" data-label="Días tomados">0</td>
+<td class="num" data-label="Días disponibles">15</td>
+<td data-label="Uso"><div class="barra"><i style="width:0%"></i></div></td>
+<td class="acc" data-label="Acciones"><a href="#m-ver-1" title="Ver" aria-label="Ver" data-permiso="ver">👁</a><a href="#m-edit-1" title="Editar" aria-label="Editar" data-permiso="actualizar">✎</a><a href="#m-del-1" title="Eliminar" aria-label="Eliminar" data-permiso="eliminar">🗑</a></td>
+</tr>
+<tr>
+<td data-label="Empleado">Ana Gómez</td>
+<td class="num" data-label="Días ganados">30</td>
+<td class="num" data-label="Días tomados">30</td>
+<td class="num" data-label="Días disponibles">0</td>
+<td data-label="Uso"><div class="barra"><i style="width:100%"></i></div></td>
+<td class="acc" data-label="Acciones"><a href="#m-ver-2" title="Ver" aria-label="Ver" data-permiso="ver">👁</a><a href="#m-edit-2" title="Editar" aria-label="Editar" data-permiso="actualizar">✎</a><a href="#m-del-2" title="Eliminar" aria-label="Eliminar" data-permiso="eliminar">🗑</a></td>
+</tr>
+<tr>
+<td data-label="Empleado">Carla Mendoza</td>
+<td class="num" data-label="Días ganados">25</td>
+<td class="num" data-label="Días tomados">10</td>
+<td class="num" data-label="Días disponibles">15</td>
+<td data-label="Uso"><div class="barra"><i style="width:40%"></i></div></td>
+<td class="acc" data-label="Acciones"><a href="#m-ver-3" title="Ver" aria-label="Ver" data-permiso="ver">👁</a><a href="#m-edit-3" title="Editar" aria-label="Editar" data-permiso="actualizar">✎</a><a href="#m-del-3" title="Eliminar" aria-label="Eliminar" data-permiso="eliminar">🗑</a></td>
+</tr>
+</tbody></table></div>
+<div class="paginacion"><span data-info>Mostrando 4 registros</span>
+<nav data-pag></nav></div>
+</section>
+</main>
+
+<footer class="pie">
+  <span>© 2026 NOMBRE DE LA EMPRESA · RRHH Admin v1.0</span>
+  <nav><a href="#">Soporte</a><a href="#">Manual de usuario</a><a href="#">Términos y privacidad</a></nav>
+</footer>
+<div class="modal" id="m-importar" role="dialog" aria-label="Importar saldos de vacaciones">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Importar saldos de vacaciones</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><div><label for="c515">Archivo a importar <i>*</i></label><input class="campo" id="c515" name="archivo_a_importar" type="file" value="" placeholder="" required></div><div style="height:14px"></div><div><label for="c516">Formato</label><select class="campo" id="c516" name="formato"><option>CSV (.csv)</option><option>Excel (.xlsx)</option></select></div><label class="check"><input type="checkbox" checked> La primera fila contiene encabezados</label><label class="check"><input type="checkbox"> Actualizar registros que ya existen</label><p style="margin-top:10px;font-size:13px"><a href="#" style="color:var(--azul)">⭳ Descargar plantilla de ejemplo (.csv)</a></p></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cancelar</a><button class="btn btn-p" type="submit" data-permiso="crear">Importar</button></div>
+</form></div></div>
+<div class="modal" id="m-ver-0" role="dialog" aria-label="Detalle: 30">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Detalle: 30</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><dl class="detalle"><div><dt>Empleado</dt><dd>María Pérez</dd></div><div><dt>Días ganados</dt><dd>30</dd></div><div><dt>Días tomados</dt><dd>15</dd></div><div><dt>Días disponibles</dt><dd>15</dd></div><div><dt>Uso</dt><dd><div class="barra"><i style="width:50%"></i></div></dd></div></dl></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cerrar</a><a class="btn btn-m" href="saldos-ver.html">Abrir en página</a><a class="btn btn-p" href="#m-edit-0" data-permiso="actualizar">Editar</a></div>
+</form></div></div>
+<div class="modal" id="m-edit-0" role="dialog" aria-label="Editar: 30">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Editar: 30</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><div class="fila" style="--c:2"><div><label for="c495">Empleado <i>*</i></label><input class="campo" id="c495" name="empleado" type="text" value="María Pérez" placeholder="" maxlength="100" required></div><div><label for="c496">Días ganados <i>*</i></label><input class="campo" id="c496" name="dias_ganados" type="text" value="30" placeholder="" maxlength="100" required></div><div><label for="c497">Días tomados <i>*</i></label><input class="campo" id="c497" name="dias_tomados" type="text" value="15" placeholder="" maxlength="100" required></div><div><label for="c498">Días disponibles <i>*</i></label><input class="campo" id="c498" name="dias_disponibles" type="text" value="15" placeholder="" maxlength="100" required></div></div></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cancelar</a><a class="btn btn-m" href="saldos-editar.html" data-permiso="actualizar">Abrir en página</a><button class="btn btn-p" type="submit" data-permiso="actualizar">Guardar cambios</button></div>
+</form></div></div>
+<div class="modal" id="m-del-0" role="dialog" aria-label="Eliminar registro">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Eliminar registro</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><p class="confirma">⚠ ¿Desea eliminar <strong>30</strong>?<br>Esta acción no se puede deshacer.</p></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cancelar</a><button class="btn btn-d" type="button" data-accion="eliminar" data-permiso="eliminar">Sí, eliminar</button></div>
+</form></div></div>
+<div class="modal" id="m-ver-1" role="dialog" aria-label="Detalle: 15">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Detalle: 15</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><dl class="detalle"><div><dt>Empleado</dt><dd>José Rodríguez</dd></div><div><dt>Días ganados</dt><dd>15</dd></div><div><dt>Días tomados</dt><dd>0</dd></div><div><dt>Días disponibles</dt><dd>15</dd></div><div><dt>Uso</dt><dd><div class="barra"><i style="width:0%"></i></div></dd></div></dl></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cerrar</a><a class="btn btn-m" href="saldos-ver.html">Abrir en página</a><a class="btn btn-p" href="#m-edit-1" data-permiso="actualizar">Editar</a></div>
+</form></div></div>
+<div class="modal" id="m-edit-1" role="dialog" aria-label="Editar: 15">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Editar: 15</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><div class="fila" style="--c:2"><div><label for="c499">Empleado <i>*</i></label><input class="campo" id="c499" name="empleado" type="text" value="José Rodríguez" placeholder="" maxlength="100" required></div><div><label for="c500">Días ganados <i>*</i></label><input class="campo" id="c500" name="dias_ganados" type="text" value="15" placeholder="" maxlength="100" required></div><div><label for="c501">Días tomados <i>*</i></label><input class="campo" id="c501" name="dias_tomados" type="text" value="0" placeholder="" maxlength="100" required></div><div><label for="c502">Días disponibles <i>*</i></label><input class="campo" id="c502" name="dias_disponibles" type="text" value="15" placeholder="" maxlength="100" required></div></div></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cancelar</a><a class="btn btn-m" href="saldos-editar.html" data-permiso="actualizar">Abrir en página</a><button class="btn btn-p" type="submit" data-permiso="actualizar">Guardar cambios</button></div>
+</form></div></div>
+<div class="modal" id="m-del-1" role="dialog" aria-label="Eliminar registro">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Eliminar registro</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><p class="confirma">⚠ ¿Desea eliminar <strong>15</strong>?<br>Esta acción no se puede deshacer.</p></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cancelar</a><button class="btn btn-d" type="button" data-accion="eliminar" data-permiso="eliminar">Sí, eliminar</button></div>
+</form></div></div>
+<div class="modal" id="m-ver-2" role="dialog" aria-label="Detalle: 30">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Detalle: 30</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><dl class="detalle"><div><dt>Empleado</dt><dd>Ana Gómez</dd></div><div><dt>Días ganados</dt><dd>30</dd></div><div><dt>Días tomados</dt><dd>30</dd></div><div><dt>Días disponibles</dt><dd>0</dd></div><div><dt>Uso</dt><dd><div class="barra"><i style="width:100%"></i></div></dd></div></dl></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cerrar</a><a class="btn btn-m" href="saldos-ver.html">Abrir en página</a><a class="btn btn-p" href="#m-edit-2" data-permiso="actualizar">Editar</a></div>
+</form></div></div>
+<div class="modal" id="m-edit-2" role="dialog" aria-label="Editar: 30">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Editar: 30</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><div class="fila" style="--c:2"><div><label for="c503">Empleado <i>*</i></label><input class="campo" id="c503" name="empleado" type="text" value="Ana Gómez" placeholder="" maxlength="100" required></div><div><label for="c504">Días ganados <i>*</i></label><input class="campo" id="c504" name="dias_ganados" type="text" value="30" placeholder="" maxlength="100" required></div><div><label for="c505">Días tomados <i>*</i></label><input class="campo" id="c505" name="dias_tomados" type="text" value="30" placeholder="" maxlength="100" required></div><div><label for="c506">Días disponibles <i>*</i></label><input class="campo" id="c506" name="dias_disponibles" type="text" value="0" placeholder="" maxlength="100" required></div></div></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cancelar</a><a class="btn btn-m" href="saldos-editar.html" data-permiso="actualizar">Abrir en página</a><button class="btn btn-p" type="submit" data-permiso="actualizar">Guardar cambios</button></div>
+</form></div></div>
+<div class="modal" id="m-del-2" role="dialog" aria-label="Eliminar registro">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Eliminar registro</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><p class="confirma">⚠ ¿Desea eliminar <strong>30</strong>?<br>Esta acción no se puede deshacer.</p></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cancelar</a><button class="btn btn-d" type="button" data-accion="eliminar" data-permiso="eliminar">Sí, eliminar</button></div>
+</form></div></div>
+<div class="modal" id="m-ver-3" role="dialog" aria-label="Detalle: 25">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Detalle: 25</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><dl class="detalle"><div><dt>Empleado</dt><dd>Carla Mendoza</dd></div><div><dt>Días ganados</dt><dd>25</dd></div><div><dt>Días tomados</dt><dd>10</dd></div><div><dt>Días disponibles</dt><dd>15</dd></div><div><dt>Uso</dt><dd><div class="barra"><i style="width:40%"></i></div></dd></div></dl></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cerrar</a><a class="btn btn-m" href="saldos-ver.html">Abrir en página</a><a class="btn btn-p" href="#m-edit-3" data-permiso="actualizar">Editar</a></div>
+</form></div></div>
+<div class="modal" id="m-edit-3" role="dialog" aria-label="Editar: 25">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Editar: 25</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><div class="fila" style="--c:2"><div><label for="c507">Empleado <i>*</i></label><input class="campo" id="c507" name="empleado" type="text" value="Carla Mendoza" placeholder="" maxlength="100" required></div><div><label for="c508">Días ganados <i>*</i></label><input class="campo" id="c508" name="dias_ganados" type="text" value="25" placeholder="" maxlength="100" required></div><div><label for="c509">Días tomados <i>*</i></label><input class="campo" id="c509" name="dias_tomados" type="text" value="10" placeholder="" maxlength="100" required></div><div><label for="c510">Días disponibles <i>*</i></label><input class="campo" id="c510" name="dias_disponibles" type="text" value="15" placeholder="" maxlength="100" required></div></div></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cancelar</a><a class="btn btn-m" href="saldos-editar.html" data-permiso="actualizar">Abrir en página</a><button class="btn btn-p" type="submit" data-permiso="actualizar">Guardar cambios</button></div>
+</form></div></div>
+<div class="modal" id="m-del-3" role="dialog" aria-label="Eliminar registro">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Eliminar registro</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><p class="confirma">⚠ ¿Desea eliminar <strong>25</strong>?<br>Esta acción no se puede deshacer.</p></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cancelar</a><button class="btn btn-d" type="button" data-accion="eliminar" data-permiso="eliminar">Sí, eliminar</button></div>
+</form></div></div>
+
+<script src="js/seguridad.js"></script>
+<script src="js/tablas.js"></script>
+</body>
+</html>

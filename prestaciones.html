@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prestaciones – RRHH</title>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("verificando")</script>
+</head>
+<body data-modulo="nomina" data-permiso-pagina="ver">
+<input type="checkbox" id="nav-toggle" aria-label="Abrir menú">
+<header class="topbar">
+  <label class="hamb" for="nav-toggle" title="Menú">☰</label>
+  <div class="logo">RRHH<span>&nbsp;ADMIN</span></div>
+  <div class="titulo"><strong>NOMBRE DE LA EMPRESA</strong><small>Sucursal principal</small></div>
+  <div class="usuario">
+    <a class="icono" href="mensajes.html" title="Mensajes">✉<span class="punto">3</span></a>
+    <a class="icono" href="notificaciones.html" title="Notificaciones">🔔<span class="punto">5</span></a>
+    <a class="icono" href="#" title="Favoritos">★</a>
+    <details class="perfil">
+      <summary>
+        <span class="quien"><span data-usuario-nombre>NOMBRE USUARIO</span><br><small data-usuario-rol>Administrador</small></span>
+        <span class="avatar" data-usuario-iniciales>NU</span>
+      </summary>
+      <div class="desplegable">
+        <div class="cabecera">
+          <span class="avatar grande" data-usuario-iniciales>NU</span>
+          <strong data-usuario-nombre>NOMBRE USUARIO</strong>
+          <small data-usuario-correo>Administrador · usuario@empresa.com</small>
+        </div>
+        <a href="perfil.html">👤 Mi perfil</a>
+        <a href="cambiar-clave.html">🔑 Cambiar contraseña</a>
+        <a href="cambiar-sucursal.html">🏢 Cambiar sucursal</a>
+        <a href="preferencias.html">⚙ Preferencias</a>
+        <a href="ayuda.html">❓ Ayuda</a>
+        <hr>
+        <a href="login.html" class="salir" data-salir>⏻ Cerrar sesión</a>
+      </div>
+    </details>
+  </div>
+</header>
+<label class="velo" for="nav-toggle"></label>
+
+<nav class="menu">
+<input type="search" placeholder="Búsqueda">
+<h6>Menú Principal</h6>
+<a href="tablero.html">Tablero</a>
+<details data-grupo><summary>Empleados</summary>
+<a href="empleados.html" data-modulo="empleados">Fichas de empleados</a>
+<a href="contratos.html" data-modulo="empleados">Contratos</a>
+<a href="documentos.html" data-modulo="empleados">Documentos</a>
+</details>
+<details data-grupo><summary>Organización</summary>
+<a href="departamentos.html" data-modulo="organizacion">Departamentos</a>
+<a href="cargos.html" data-modulo="organizacion">Cargos</a>
+<a href="sucursales.html" data-modulo="organizacion">Sucursales</a>
+</details>
+<details data-grupo><summary>Asistencia</summary>
+<a href="horarios.html" data-modulo="asistencia">Horarios y turnos</a>
+<a href="marcaciones.html" data-modulo="asistencia">Marcaciones</a>
+<a href="ausencias.html" data-modulo="asistencia">Ausencias</a>
+</details>
+<details open data-grupo><summary>Nómina</summary>
+<a href="conceptos.html" data-modulo="nomina">Conceptos</a>
+<a href="calculo-nomina.html" data-modulo="nomina">Cálculo de nómina</a>
+<a href="recibos.html" data-modulo="nomina">Recibos de pago</a>
+<a href="prestaciones.html" class="activo" data-modulo="nomina">Prestaciones</a>
+</details>
+<details data-grupo><summary>Vacaciones y permisos</summary>
+<a href="solicitudes.html" data-modulo="vacaciones">Solicitudes</a>
+<a href="calendario.html" data-modulo="vacaciones">Calendario</a>
+<a href="saldos.html" data-modulo="vacaciones">Saldos</a>
+</details>
+<details data-grupo><summary>Reclutamiento</summary>
+<a href="vacantes.html" data-modulo="reclutamiento">Vacantes</a>
+<a href="candidatos.html" data-modulo="reclutamiento">Candidatos</a>
+</details>
+<details data-grupo><summary>Desempeño y capacitación</summary>
+<a href="evaluaciones.html" data-modulo="capacitacion">Evaluaciones</a>
+<a href="cursos.html" data-modulo="capacitacion">Cursos</a>
+</details>
+<a href="reportes.html" data-modulo="reportes">Reportes</a>
+<details data-grupo><summary>Configuración</summary>
+<a href="usuarios.html" data-modulo="configuracion">Usuarios</a>
+<a href="perfiles.html" data-modulo="configuracion">Perfiles y permisos</a>
+<a href="auditoria.html" data-modulo="auditoria">Bitácora y auditoría</a>
+</details>
+<a class="salir-menu" href="login.html" data-salir>⏻ Cerrar sesión</a>
+</nav>
+
+<main>
+  <div class="migas"><a href="tablero.html">Inicio</a> / Nómina / <b>Prestaciones</b></div>
+  <div class="pagina-titulo"><h1>Prestaciones</h1><div><div class="botones"><a class="btn btn-p" href="prestaciones-nuevo.html" data-permiso="crear">+ Calcular prestaciones</a><a class="btn btn-m" href="#m-nuevo" data-permiso="crear">+ Calcular prestaciones (modal)</a></div></div></div>
+<section class="tarjeta">
+<div class="toolbar">
+<input class="campo buscar" type="search" placeholder="Buscar…">
+</div><div class="toolbar">
+<div class="fin"><a class="btn btn-s" href="#m-importar" data-permiso="crear">⭱ Importar</a><details class="exportar" data-permiso="ejecutar"><summary class="btn btn-s">⭳ Exportar ▾</summary><div class="exportar-menu"><a href="#" data-exportar="xlsx">Excel (.xlsx)</a><a href="#" data-exportar="csv">CSV (.csv)</a><a href="#" data-exportar="pdf">PDF / Imprimir</a></div></details></div>
+</div><div class="scroll"><table class="resp"><thead><tr>
+<th><a class="ord" href="#">Empleado<span>↕</span></a></th>
+<th><a class="ord" href="#">Antigüedad<span>↕</span></a></th>
+<th class="num"><a class="ord" href="#">Utilidades<span>↕</span></a></th>
+<th class="num"><a class="ord" href="#">Vacaciones<span>↕</span></a></th>
+<th class="num"><a class="ord" href="#">Bono vacacional<span>↕</span></a></th>
+<th class="num"><a class="ord" href="#">Total<span>↕</span></a></th>
+<th>Acciones</th>
+</tr></thead><tbody>
+<tr>
+<td data-label="Empleado">María Pérez</td>
+<td data-label="Antigüedad">2 años 9 m</td>
+<td class="num" data-label="Utilidades">$ 480</td>
+<td class="num" data-label="Vacaciones">$ 160</td>
+<td class="num" data-label="Bono vacacional">$ 80</td>
+<td class="num" data-label="Total">$ 720</td>
+<td class="acc" data-label="Acciones"><a href="#m-ver-0" title="Ver" aria-label="Ver" data-permiso="ver">👁</a><a href="#m-edit-0" title="Editar" aria-label="Editar" data-permiso="actualizar">✎</a><a href="#m-del-0" title="Eliminar" aria-label="Eliminar" data-permiso="eliminar">🗑</a></td>
+</tr>
+<tr>
+<td data-label="Empleado">José Rodríguez</td>
+<td data-label="Antigüedad">6 meses</td>
+<td class="num" data-label="Utilidades">$ 150</td>
+<td class="num" data-label="Vacaciones">$ 40</td>
+<td class="num" data-label="Bono vacacional">$ 20</td>
+<td class="num" data-label="Total">$ 210</td>
+<td class="acc" data-label="Acciones"><a href="#m-ver-1" title="Ver" aria-label="Ver" data-permiso="ver">👁</a><a href="#m-edit-1" title="Editar" aria-label="Editar" data-permiso="actualizar">✎</a><a href="#m-del-1" title="Eliminar" aria-label="Eliminar" data-permiso="eliminar">🗑</a></td>
+</tr>
+<tr>
+<td data-label="Empleado">Ana Gómez</td>
+<td data-label="Antigüedad">1 año 11 m</td>
+<td class="num" data-label="Utilidades">$ 360</td>
+<td class="num" data-label="Vacaciones">$ 120</td>
+<td class="num" data-label="Bono vacacional">$ 60</td>
+<td class="num" data-label="Total">$ 540</td>
+<td class="acc" data-label="Acciones"><a href="#m-ver-2" title="Ver" aria-label="Ver" data-permiso="ver">👁</a><a href="#m-edit-2" title="Editar" aria-label="Editar" data-permiso="actualizar">✎</a><a href="#m-del-2" title="Eliminar" aria-label="Eliminar" data-permiso="eliminar">🗑</a></td>
+</tr>
+</tbody></table></div>
+<div class="paginacion"><span data-info>Mostrando 3 registros</span>
+<nav data-pag></nav></div>
+</section>
+</main>
+
+<footer class="pie">
+  <span>© 2026 NOMBRE DE LA EMPRESA · RRHH Admin v1.0</span>
+  <nav><a href="#">Soporte</a><a href="#">Manual de usuario</a><a href="#">Términos y privacidad</a></nav>
+</footer>
+<div class="modal" id="m-importar" role="dialog" aria-label="Importar prestaciones">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Importar prestaciones</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><div><label for="c438">Archivo a importar <i>*</i></label><input class="campo" id="c438" name="archivo_a_importar" type="file" value="" placeholder="" required></div><div style="height:14px"></div><div><label for="c439">Formato</label><select class="campo" id="c439" name="formato"><option>CSV (.csv)</option><option>Excel (.xlsx)</option></select></div><label class="check"><input type="checkbox" checked> La primera fila contiene encabezados</label><label class="check"><input type="checkbox"> Actualizar registros que ya existen</label><p style="margin-top:10px;font-size:13px"><a href="#" style="color:var(--azul)">⭳ Descargar plantilla de ejemplo (.csv)</a></p></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cancelar</a><button class="btn btn-p" type="submit" data-permiso="crear">Importar</button></div>
+</form></div></div>
+<div class="modal" id="m-nuevo" role="dialog" aria-label="Calcular prestaciones">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Calcular prestaciones</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><div class="fila" style="--c:2"><div><label for="c440">Empleado <i>*</i></label><input class="campo" id="c440" name="empleado" type="text" value="" placeholder="" maxlength="100" required></div><div><label for="c441">Antigüedad <i>*</i></label><input class="campo" id="c441" name="antiguedad" type="text" value="" placeholder="" maxlength="100" required></div><div><label for="c442">Utilidades <i>*</i></label><input class="campo" id="c442" name="utilidades" type="text" value="" placeholder="" maxlength="100" required></div><div><label for="c443">Vacaciones <i>*</i></label><input class="campo" id="c443" name="vacaciones" type="text" value="" placeholder="" maxlength="100" required></div><div><label for="c444">Bono vacacional <i>*</i></label><input class="campo" id="c444" name="bono_vacacional" type="text" value="" placeholder="" maxlength="100" required></div><div><label for="c445">Total <i>*</i></label><input class="campo" id="c445" name="total" type="text" value="" placeholder="" maxlength="100" required></div></div></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cancelar</a><button class="btn btn-p" type="submit" data-permiso="crear">Guardar</button></div>
+</form></div></div>
+<div class="modal" id="m-ver-0" role="dialog" aria-label="Detalle: 2 años 9 m">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Detalle: 2 años 9 m</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><dl class="detalle"><div><dt>Empleado</dt><dd>María Pérez</dd></div><div><dt>Antigüedad</dt><dd>2 años 9 m</dd></div><div><dt>Utilidades</dt><dd>$ 480</dd></div><div><dt>Vacaciones</dt><dd>$ 160</dd></div><div><dt>Bono vacacional</dt><dd>$ 80</dd></div><div><dt>Total</dt><dd>$ 720</dd></div></dl></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cerrar</a><a class="btn btn-m" href="prestaciones-ver.html">Abrir en página</a><a class="btn btn-p" href="#m-edit-0" data-permiso="actualizar">Editar</a></div>
+</form></div></div>
+<div class="modal" id="m-edit-0" role="dialog" aria-label="Editar: 2 años 9 m">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Editar: 2 años 9 m</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><div class="fila" style="--c:2"><div><label for="c414">Empleado <i>*</i></label><input class="campo" id="c414" name="empleado" type="text" value="María Pérez" placeholder="" maxlength="100" required></div><div><label for="c415">Antigüedad <i>*</i></label><input class="campo" id="c415" name="antiguedad" type="text" value="2 años 9 m" placeholder="" maxlength="100" required></div><div><label for="c416">Utilidades <i>*</i></label><input class="campo" id="c416" name="utilidades" type="text" value="$ 480" placeholder="" maxlength="100" required></div><div><label for="c417">Vacaciones <i>*</i></label><input class="campo" id="c417" name="vacaciones" type="text" value="$ 160" placeholder="" maxlength="100" required></div><div><label for="c418">Bono vacacional <i>*</i></label><input class="campo" id="c418" name="bono_vacacional" type="text" value="$ 80" placeholder="" maxlength="100" required></div><div><label for="c419">Total <i>*</i></label><input class="campo" id="c419" name="total" type="text" value="$ 720" placeholder="" maxlength="100" required></div></div></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cancelar</a><a class="btn btn-m" href="prestaciones-editar.html" data-permiso="actualizar">Abrir en página</a><button class="btn btn-p" type="submit" data-permiso="actualizar">Guardar cambios</button></div>
+</form></div></div>
+<div class="modal" id="m-del-0" role="dialog" aria-label="Eliminar registro">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Eliminar registro</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><p class="confirma">⚠ ¿Desea eliminar <strong>2 años 9 m</strong>?<br>Esta acción no se puede deshacer.</p></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cancelar</a><button class="btn btn-d" type="button" data-accion="eliminar" data-permiso="eliminar">Sí, eliminar</button></div>
+</form></div></div>
+<div class="modal" id="m-ver-1" role="dialog" aria-label="Detalle: 6 meses">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Detalle: 6 meses</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><dl class="detalle"><div><dt>Empleado</dt><dd>José Rodríguez</dd></div><div><dt>Antigüedad</dt><dd>6 meses</dd></div><div><dt>Utilidades</dt><dd>$ 150</dd></div><div><dt>Vacaciones</dt><dd>$ 40</dd></div><div><dt>Bono vacacional</dt><dd>$ 20</dd></div><div><dt>Total</dt><dd>$ 210</dd></div></dl></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cerrar</a><a class="btn btn-m" href="prestaciones-ver.html">Abrir en página</a><a class="btn btn-p" href="#m-edit-1" data-permiso="actualizar">Editar</a></div>
+</form></div></div>
+<div class="modal" id="m-edit-1" role="dialog" aria-label="Editar: 6 meses">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Editar: 6 meses</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><div class="fila" style="--c:2"><div><label for="c420">Empleado <i>*</i></label><input class="campo" id="c420" name="empleado" type="text" value="José Rodríguez" placeholder="" maxlength="100" required></div><div><label for="c421">Antigüedad <i>*</i></label><input class="campo" id="c421" name="antiguedad" type="text" value="6 meses" placeholder="" maxlength="100" required></div><div><label for="c422">Utilidades <i>*</i></label><input class="campo" id="c422" name="utilidades" type="text" value="$ 150" placeholder="" maxlength="100" required></div><div><label for="c423">Vacaciones <i>*</i></label><input class="campo" id="c423" name="vacaciones" type="text" value="$ 40" placeholder="" maxlength="100" required></div><div><label for="c424">Bono vacacional <i>*</i></label><input class="campo" id="c424" name="bono_vacacional" type="text" value="$ 20" placeholder="" maxlength="100" required></div><div><label for="c425">Total <i>*</i></label><input class="campo" id="c425" name="total" type="text" value="$ 210" placeholder="" maxlength="100" required></div></div></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cancelar</a><a class="btn btn-m" href="prestaciones-editar.html" data-permiso="actualizar">Abrir en página</a><button class="btn btn-p" type="submit" data-permiso="actualizar">Guardar cambios</button></div>
+</form></div></div>
+<div class="modal" id="m-del-1" role="dialog" aria-label="Eliminar registro">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Eliminar registro</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><p class="confirma">⚠ ¿Desea eliminar <strong>6 meses</strong>?<br>Esta acción no se puede deshacer.</p></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cancelar</a><button class="btn btn-d" type="button" data-accion="eliminar" data-permiso="eliminar">Sí, eliminar</button></div>
+</form></div></div>
+<div class="modal" id="m-ver-2" role="dialog" aria-label="Detalle: 1 año 11 m">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Detalle: 1 año 11 m</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><dl class="detalle"><div><dt>Empleado</dt><dd>Ana Gómez</dd></div><div><dt>Antigüedad</dt><dd>1 año 11 m</dd></div><div><dt>Utilidades</dt><dd>$ 360</dd></div><div><dt>Vacaciones</dt><dd>$ 120</dd></div><div><dt>Bono vacacional</dt><dd>$ 60</dd></div><div><dt>Total</dt><dd>$ 540</dd></div></dl></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cerrar</a><a class="btn btn-m" href="prestaciones-ver.html">Abrir en página</a><a class="btn btn-p" href="#m-edit-2" data-permiso="actualizar">Editar</a></div>
+</form></div></div>
+<div class="modal" id="m-edit-2" role="dialog" aria-label="Editar: 1 año 11 m">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Editar: 1 año 11 m</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><div class="fila" style="--c:2"><div><label for="c426">Empleado <i>*</i></label><input class="campo" id="c426" name="empleado" type="text" value="Ana Gómez" placeholder="" maxlength="100" required></div><div><label for="c427">Antigüedad <i>*</i></label><input class="campo" id="c427" name="antiguedad" type="text" value="1 año 11 m" placeholder="" maxlength="100" required></div><div><label for="c428">Utilidades <i>*</i></label><input class="campo" id="c428" name="utilidades" type="text" value="$ 360" placeholder="" maxlength="100" required></div><div><label for="c429">Vacaciones <i>*</i></label><input class="campo" id="c429" name="vacaciones" type="text" value="$ 120" placeholder="" maxlength="100" required></div><div><label for="c430">Bono vacacional <i>*</i></label><input class="campo" id="c430" name="bono_vacacional" type="text" value="$ 60" placeholder="" maxlength="100" required></div><div><label for="c431">Total <i>*</i></label><input class="campo" id="c431" name="total" type="text" value="$ 540" placeholder="" maxlength="100" required></div></div></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cancelar</a><a class="btn btn-m" href="prestaciones-editar.html" data-permiso="actualizar">Abrir en página</a><button class="btn btn-p" type="submit" data-permiso="actualizar">Guardar cambios</button></div>
+</form></div></div>
+<div class="modal" id="m-del-2" role="dialog" aria-label="Eliminar registro">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Eliminar registro</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><p class="confirma">⚠ ¿Desea eliminar <strong>1 año 11 m</strong>?<br>Esta acción no se puede deshacer.</p></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cancelar</a><button class="btn btn-d" type="button" data-accion="eliminar" data-permiso="eliminar">Sí, eliminar</button></div>
+</form></div></div>
+
+<script src="js/seguridad.js"></script>
+<script src="js/tablas.js"></script>
+</body>
+</html>

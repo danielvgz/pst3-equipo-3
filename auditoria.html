@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitácora y auditoría – RRHH</title>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("verificando")</script>
+</head>
+<body data-modulo="auditoria" data-permiso-pagina="ver">
+<input type="checkbox" id="nav-toggle" aria-label="Abrir menú">
+<header class="topbar">
+  <label class="hamb" for="nav-toggle" title="Menú">☰</label>
+  <div class="logo">RRHH<span>&nbsp;ADMIN</span></div>
+  <div class="titulo"><strong>NOMBRE DE LA EMPRESA</strong><small>Sucursal principal</small></div>
+  <div class="usuario">
+    <a class="icono" href="mensajes.html" title="Mensajes">✉<span class="punto">3</span></a>
+    <a class="icono" href="notificaciones.html" title="Notificaciones">🔔<span class="punto">5</span></a>
+    <a class="icono" href="#" title="Favoritos">★</a>
+    <details class="perfil">
+      <summary>
+        <span class="quien"><span data-usuario-nombre>NOMBRE USUARIO</span><br><small data-usuario-rol>Administrador</small></span>
+        <span class="avatar" data-usuario-iniciales>NU</span>
+      </summary>
+      <div class="desplegable">
+        <div class="cabecera">
+          <span class="avatar grande" data-usuario-iniciales>NU</span>
+          <strong data-usuario-nombre>NOMBRE USUARIO</strong>
+          <small data-usuario-correo>Administrador · usuario@empresa.com</small>
+        </div>
+        <a href="perfil.html">👤 Mi perfil</a>
+        <a href="cambiar-clave.html">🔑 Cambiar contraseña</a>
+        <a href="cambiar-sucursal.html">🏢 Cambiar sucursal</a>
+        <a href="preferencias.html">⚙ Preferencias</a>
+        <a href="ayuda.html">❓ Ayuda</a>
+        <hr>
+        <a href="login.html" class="salir" data-salir>⏻ Cerrar sesión</a>
+      </div>
+    </details>
+  </div>
+</header>
+<label class="velo" for="nav-toggle"></label>
+
+<nav class="menu">
+<input type="search" placeholder="Búsqueda">
+<h6>Menú Principal</h6>
+<a href="tablero.html">Tablero</a>
+<details data-grupo><summary>Empleados</summary>
+<a href="empleados.html" data-modulo="empleados">Fichas de empleados</a>
+<a href="contratos.html" data-modulo="empleados">Contratos</a>
+<a href="documentos.html" data-modulo="empleados">Documentos</a>
+</details>
+<details data-grupo><summary>Organización</summary>
+<a href="departamentos.html" data-modulo="organizacion">Departamentos</a>
+<a href="cargos.html" data-modulo="organizacion">Cargos</a>
+<a href="sucursales.html" data-modulo="organizacion">Sucursales</a>
+</details>
+<details data-grupo><summary>Asistencia</summary>
+<a href="horarios.html" data-modulo="asistencia">Horarios y turnos</a>
+<a href="marcaciones.html" data-modulo="asistencia">Marcaciones</a>
+<a href="ausencias.html" data-modulo="asistencia">Ausencias</a>
+</details>
+<details data-grupo><summary>Nómina</summary>
+<a href="conceptos.html" data-modulo="nomina">Conceptos</a>
+<a href="calculo-nomina.html" data-modulo="nomina">Cálculo de nómina</a>
+<a href="recibos.html" data-modulo="nomina">Recibos de pago</a>
+<a href="prestaciones.html" data-modulo="nomina">Prestaciones</a>
+</details>
+<details data-grupo><summary>Vacaciones y permisos</summary>
+<a href="solicitudes.html" data-modulo="vacaciones">Solicitudes</a>
+<a href="calendario.html" data-modulo="vacaciones">Calendario</a>
+<a href="saldos.html" data-modulo="vacaciones">Saldos</a>
+</details>
+<details data-grupo><summary>Reclutamiento</summary>
+<a href="vacantes.html" data-modulo="reclutamiento">Vacantes</a>
+<a href="candidatos.html" data-modulo="reclutamiento">Candidatos</a>
+</details>
+<details data-grupo><summary>Desempeño y capacitación</summary>
+<a href="evaluaciones.html" data-modulo="capacitacion">Evaluaciones</a>
+<a href="cursos.html" data-modulo="capacitacion">Cursos</a>
+</details>
+<a href="reportes.html" data-modulo="reportes">Reportes</a>
+<details open data-grupo><summary>Configuración</summary>
+<a href="usuarios.html" data-modulo="configuracion">Usuarios</a>
+<a href="perfiles.html" data-modulo="configuracion">Perfiles y permisos</a>
+<a href="auditoria.html" class="activo" data-modulo="auditoria">Bitácora y auditoría</a>
+</details>
+<a class="salir-menu" href="login.html" data-salir>⏻ Cerrar sesión</a>
+</nav>
+
+<main>
+  <div class="migas"><a href="tablero.html">Inicio</a> / Configuración / <b>Bitácora y auditoría</b></div>
+  <div class="pagina-titulo"><h1>Bitácora y auditoría</h1><div></div></div>
+<section class="kpis"><article class="kpi"><span class="k-ico c1">📋</span><div><small>Eventos de hoy</small><strong>128</strong></div></article><article class="kpi"><span class="k-ico c3">⚠</span><div><small>Inicios fallidos</small><strong>6</strong></div></article><article class="kpi"><span class="k-ico c4">⛔</span><div><small>Accesos denegados</small><strong>2</strong></div></article><article class="kpi"><span class="k-ico c2">⏱</span><div><small>Cierres por inactividad</small><strong>3</strong></div></article></section><section class="tarjeta"><div class="toolbar"><input class="campo buscar" type="search" placeholder="Buscar usuario, IP o detalle…" data-filtro="#tabla-bitacora" data-filtro-texto><div class="grupo"><label>Desde</label><input class="campo" type="date" data-fecha="desde" data-col="0" aria-label="Fecha desde"></div><div class="grupo"><label>Hasta</label><input class="campo" type="date" data-fecha="hasta" data-col="0" aria-label="Fecha hasta"></div></div><div class="toolbar"><select class="campo" data-filtro="#tabla-bitacora" data-col="3"><option value="">Todos los módulos</option><option>sesión</option><option>empleados</option><option>nomina</option><option>vacaciones</option><option>configuracion</option><option>reportes</option></select><select class="campo" data-filtro="#tabla-bitacora" data-col="4"><option value="">Todas las acciones</option><option>Inicio de sesión</option><option>Intento de inicio de sesión</option><option>Actualizar</option><option>Eliminar</option><option>Ejecutar</option><option>Acceso denegado</option><option>Cierre por inactividad</option></select><select class="campo" data-filtro="#tabla-bitacora" data-col="6"><option value="">Todos los resultados</option><option>Exitoso</option><option>Fallido</option><option>Denegado</option></select><div class="fin"><details class="exportar" data-permiso="ejecutar"><summary class="btn btn-s">⭳ Exportar ▾</summary><div class="exportar-menu"><a href="#" data-exportar="xlsx">Excel (.xlsx)</a><a href="#" data-exportar="csv">CSV (.csv)</a><a href="#" data-exportar="pdf">PDF / Imprimir</a></div></details></div></div><div class="scroll"><table class="resp" id="tabla-bitacora"><thead><tr><th>Fecha y hora</th><th>Usuario</th><th>IP</th><th>Módulo</th><th>Acción</th><th>Detalle</th><th>Resultado</th></tr></thead><tbody id="bitacora-dinamica"></tbody><tbody><tr><td data-label="Fecha y hora">07/12/2026 09:14:02</td><td data-label="Usuario">admin@empresa.com</td><td data-label="IP">192.168.1.10</td><td data-label="Módulo">sesión</td><td data-label="Acción">Inicio de sesión</td><td data-label="Detalle">Perfil ADMIN · 2FA</td><td data-label="Resultado"><span class="chip ok">Exitoso</span></td></tr><tr><td data-label="Fecha y hora">07/12/2026 09:21:40</td><td data-label="Usuario">rrhh@empresa.com</td><td data-label="IP">192.168.1.22</td><td data-label="Módulo">empleados</td><td data-label="Acción">Actualizar</td><td data-label="Detalle">Empleado E-102 · sueldo base · <a href="#m-aud-1" style="color:var(--azul)">Ver cambios</a></td><td data-label="Resultado"><span class="chip ok">Exitoso</span></td></tr><tr><td data-label="Fecha y hora">07/12/2026 09:35:11</td><td data-label="Usuario">rrhh@empresa.com</td><td data-label="IP">192.168.1.22</td><td data-label="Módulo">nomina</td><td data-label="Acción">Ejecutar</td><td data-label="Detalle">Cálculo de nómina dic-Q1</td><td data-label="Resultado"><span class="chip ok">Exitoso</span></td></tr><tr><td data-label="Fecha y hora">07/12/2026 10:02:57</td><td data-label="Usuario">supervisor@empresa.com</td><td data-label="IP">192.168.1.31</td><td data-label="Módulo">nomina</td><td data-label="Acción">Acceso denegado</td><td data-label="Detalle">Intento de ver nómina (403)</td><td data-label="Resultado"><span class="chip no">Denegado</span></td></tr><tr><td data-label="Fecha y hora">07/12/2026 10:18:33</td><td data-label="Usuario">admin@empresa.com</td><td data-label="IP">192.168.1.10</td><td data-label="Módulo">configuracion</td><td data-label="Acción">Actualizar</td><td data-label="Detalle">Perfil CONSULTA · permisos · <a href="#m-aud-4" style="color:var(--azul)">Ver cambios</a></td><td data-label="Resultado"><span class="chip ok">Exitoso</span></td></tr><tr><td data-label="Fecha y hora">07/12/2026 10:45:09</td><td data-label="Usuario">consulta@empresa.com</td><td data-label="IP">10.0.0.8</td><td data-label="Módulo">sesión</td><td data-label="Acción">Intento de inicio de sesión</td><td data-label="Detalle">Contraseña incorrecta</td><td data-label="Resultado"><span class="chip pend">Fallido</span></td></tr><tr><td data-label="Fecha y hora">07/12/2026 11:30:44</td><td data-label="Usuario">rrhh@empresa.com</td><td data-label="IP">192.168.1.22</td><td data-label="Módulo">empleados</td><td data-label="Acción">Eliminar</td><td data-label="Detalle">Contrato C-003 · <a href="#m-aud-6" style="color:var(--azul)">Ver cambios</a></td><td data-label="Resultado"><span class="chip ok">Exitoso</span></td></tr><tr><td data-label="Fecha y hora">07/12/2026 11:52:18</td><td data-label="Usuario">rrhh@empresa.com</td><td data-label="IP">192.168.1.22</td><td data-label="Módulo">vacaciones</td><td data-label="Acción">Actualizar</td><td data-label="Detalle">Solicitud S-210 aprobada · <a href="#m-aud-7" style="color:var(--azul)">Ver cambios</a></td><td data-label="Resultado"><span class="chip ok">Exitoso</span></td></tr><tr><td data-label="Fecha y hora">07/12/2026 12:10:05</td><td data-label="Usuario">supervisor@empresa.com</td><td data-label="IP">192.168.1.31</td><td data-label="Módulo">sesión</td><td data-label="Acción">Cierre por inactividad</td><td data-label="Detalle">15 min sin actividad</td><td data-label="Resultado"><span class="chip ok">Exitoso</span></td></tr><tr><td data-label="Fecha y hora">07/12/2026 12:40:50</td><td data-label="Usuario">admin@empresa.com</td><td data-label="IP">192.168.1.10</td><td data-label="Módulo">reportes</td><td data-label="Acción">Ejecutar</td><td data-label="Detalle">Exportar listado de empleados</td><td data-label="Resultado"><span class="chip ok">Exitoso</span></td></tr></tbody></table></div><div class="paginacion"><span data-info></span><nav data-pag></nav></div><p class="meta-aud" style="margin:10px 0 0">Registros de solo lectura · retención 12 meses.</p></section>
+</main>
+
+<footer class="pie">
+  <span>© 2026 NOMBRE DE LA EMPRESA · RRHH Admin v1.0</span>
+  <nav><a href="#">Soporte</a><a href="#">Manual de usuario</a><a href="#">Términos y privacidad</a></nav>
+</footer>
+<div class="modal" id="m-aud-1" role="dialog" aria-label="Cambios: Actualizar · empleados">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Cambios: Actualizar · empleados</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><p class="meta-aud">Usuario: <strong>rrhh@empresa.com</strong> · IP: 192.168.1.22 · 07/12/2026 09:21:40<br>Registro: Empleado E-102 · sueldo base</p><div class="scroll"><table class="diff"><thead><tr><th>Campo</th><th>Antes</th><th>Después</th></tr></thead><tbody><tr><td>Sueldo base</td><td class="antes">$ 320</td><td class="despues">$ 340</td></tr><tr><td>Cargo</td><td class="antes">Cajera</td><td class="despues">Cajera sénior</td></tr></tbody></table></div></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cerrar</a></div>
+</form></div></div>
+<div class="modal" id="m-aud-4" role="dialog" aria-label="Cambios: Actualizar · configuracion">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Cambios: Actualizar · configuracion</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><p class="meta-aud">Usuario: <strong>admin@empresa.com</strong> · IP: 192.168.1.10 · 07/12/2026 10:18:33<br>Registro: Perfil CONSULTA · permisos</p><div class="scroll"><table class="diff"><thead><tr><th>Campo</th><th>Antes</th><th>Después</th></tr></thead><tbody><tr><td>Reportes › Ejecutar</td><td class="antes">No</td><td class="despues">Sí</td></tr><tr><td>Asistencia › Ver</td><td class="antes">Sí</td><td class="despues">Sí</td></tr></tbody></table></div></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cerrar</a></div>
+</form></div></div>
+<div class="modal" id="m-aud-6" role="dialog" aria-label="Cambios: Eliminar · empleados">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Cambios: Eliminar · empleados</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><p class="meta-aud">Usuario: <strong>rrhh@empresa.com</strong> · IP: 192.168.1.22 · 07/12/2026 11:30:44<br>Registro: Contrato C-003</p><div class="scroll"><table class="diff"><thead><tr><th>Campo</th><th>Antes</th><th>Después</th></tr></thead><tbody><tr><td>Contrato C-003</td><td class="antes">Determinado · vence 30/11/2026</td><td class="despues">(eliminado)</td></tr></tbody></table></div></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cerrar</a></div>
+</form></div></div>
+<div class="modal" id="m-aud-7" role="dialog" aria-label="Cambios: Actualizar · vacaciones">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Cambios: Actualizar · vacaciones</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><p class="meta-aud">Usuario: <strong>rrhh@empresa.com</strong> · IP: 192.168.1.22 · 07/12/2026 11:52:18<br>Registro: Solicitud S-210 aprobada</p><div class="scroll"><table class="diff"><thead><tr><th>Campo</th><th>Antes</th><th>Después</th></tr></thead><tbody><tr><td>Estado</td><td class="antes">Pendiente</td><td class="despues">Aprobado</td></tr><tr><td>Aprobado por</td><td class="antes">—</td><td class="despues">Ana Gómez</td></tr></tbody></table></div></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cerrar</a></div>
+</form></div></div>
+
+<script src="js/seguridad.js"></script>
+<script src="js/tablas.js"></script>
+</body>
+</html>

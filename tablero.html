@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablero – RRHH</title>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("verificando")</script>
+</head>
+<body data-permiso-pagina="ver">
+<input type="checkbox" id="nav-toggle" aria-label="Abrir menú">
+<header class="topbar">
+  <label class="hamb" for="nav-toggle" title="Menú">☰</label>
+  <div class="logo">RRHH<span>&nbsp;ADMIN</span></div>
+  <div class="titulo"><strong>NOMBRE DE LA EMPRESA</strong><small>Sucursal principal</small></div>
+  <div class="usuario">
+    <a class="icono" href="mensajes.html" title="Mensajes">✉<span class="punto">3</span></a>
+    <a class="icono" href="notificaciones.html" title="Notificaciones">🔔<span class="punto">5</span></a>
+    <a class="icono" href="#" title="Favoritos">★</a>
+    <details class="perfil">
+      <summary>
+        <span class="quien"><span data-usuario-nombre>NOMBRE USUARIO</span><br><small data-usuario-rol>Administrador</small></span>
+        <span class="avatar" data-usuario-iniciales>NU</span>
+      </summary>
+      <div class="desplegable">
+        <div class="cabecera">
+          <span class="avatar grande" data-usuario-iniciales>NU</span>
+          <strong data-usuario-nombre>NOMBRE USUARIO</strong>
+          <small data-usuario-correo>Administrador · usuario@empresa.com</small>
+        </div>
+        <a href="perfil.html">👤 Mi perfil</a>
+        <a href="cambiar-clave.html">🔑 Cambiar contraseña</a>
+        <a href="cambiar-sucursal.html">🏢 Cambiar sucursal</a>
+        <a href="preferencias.html">⚙ Preferencias</a>
+        <a href="ayuda.html">❓ Ayuda</a>
+        <hr>
+        <a href="login.html" class="salir" data-salir>⏻ Cerrar sesión</a>
+      </div>
+    </details>
+  </div>
+</header>
+<label class="velo" for="nav-toggle"></label>
+
+<nav class="menu">
+<input type="search" placeholder="Búsqueda">
+<h6>Menú Principal</h6>
+<a href="tablero.html" class="activo">Tablero</a>
+<details data-grupo><summary>Empleados</summary>
+<a href="empleados.html" data-modulo="empleados">Fichas de empleados</a>
+<a href="contratos.html" data-modulo="empleados">Contratos</a>
+<a href="documentos.html" data-modulo="empleados">Documentos</a>
+</details>
+<details data-grupo><summary>Organización</summary>
+<a href="departamentos.html" data-modulo="organizacion">Departamentos</a>
+<a href="cargos.html" data-modulo="organizacion">Cargos</a>
+<a href="sucursales.html" data-modulo="organizacion">Sucursales</a>
+</details>
+<details data-grupo><summary>Asistencia</summary>
+<a href="horarios.html" data-modulo="asistencia">Horarios y turnos</a>
+<a href="marcaciones.html" data-modulo="asistencia">Marcaciones</a>
+<a href="ausencias.html" data-modulo="asistencia">Ausencias</a>
+</details>
+<details data-grupo><summary>Nómina</summary>
+<a href="conceptos.html" data-modulo="nomina">Conceptos</a>
+<a href="calculo-nomina.html" data-modulo="nomina">Cálculo de nómina</a>
+<a href="recibos.html" data-modulo="nomina">Recibos de pago</a>
+<a href="prestaciones.html" data-modulo="nomina">Prestaciones</a>
+</details>
+<details data-grupo><summary>Vacaciones y permisos</summary>
+<a href="solicitudes.html" data-modulo="vacaciones">Solicitudes</a>
+<a href="calendario.html" data-modulo="vacaciones">Calendario</a>
+<a href="saldos.html" data-modulo="vacaciones">Saldos</a>
+</details>
+<details data-grupo><summary>Reclutamiento</summary>
+<a href="vacantes.html" data-modulo="reclutamiento">Vacantes</a>
+<a href="candidatos.html" data-modulo="reclutamiento">Candidatos</a>
+</details>
+<details data-grupo><summary>Desempeño y capacitación</summary>
+<a href="evaluaciones.html" data-modulo="capacitacion">Evaluaciones</a>
+<a href="cursos.html" data-modulo="capacitacion">Cursos</a>
+</details>
+<a href="reportes.html" data-modulo="reportes">Reportes</a>
+<details data-grupo><summary>Configuración</summary>
+<a href="usuarios.html" data-modulo="configuracion">Usuarios</a>
+<a href="perfiles.html" data-modulo="configuracion">Perfiles y permisos</a>
+<a href="auditoria.html" data-modulo="auditoria">Bitácora y auditoría</a>
+</details>
+<a class="salir-menu" href="login.html" data-salir>⏻ Cerrar sesión</a>
+</nav>
+
+<main>
+  <div class="migas"><a href="tablero.html">Inicio</a> / <b>Tablero</b></div>
+  <div class="pagina-titulo"><h1>Tablero</h1><div></div></div>
+
+  <section class="kpis">
+    <article class="kpi"><span class="k-ico c1">👥</span><div><small>Empleados activos</small><strong>128</strong><em class="sube">▲ 4 este mes</em></div></article>
+    <article class="kpi"><span class="k-ico c2">🕒</span><div><small>Asistencia de hoy</small><strong>94%</strong><em class="baja">▼ 2% vs ayer</em></div></article>
+    <article class="kpi"><span class="k-ico c3">🌴</span><div><small>Vacaciones pendientes</small><strong>7</strong><em>por aprobar</em></div></article>
+    <article class="kpi"><span class="k-ico c4">💵</span><div><small>Nómina del mes</small><strong>$ 48.350</strong><em>quincena 2 abierta</em></div></article>
+  </section>
+  <section class="grid-2">
+    <article class="tarjeta"><h3>Asistencia de la semana</h3>
+      <div class="barras" role="img" aria-label="Asistencia por día de la semana">
+        <div><em><i style="height:92%" data-v="92%"></i></em><small>Lun</small></div>
+        <div><em><i style="height:96%" data-v="96%"></i></em><small>Mar</small></div>
+        <div><em><i style="height:90%" data-v="90%"></i></em><small>Mié</small></div>
+        <div><em><i style="height:94%" data-v="94%"></i></em><small>Jue</small></div>
+        <div><em><i style="height:88%" data-v="88%"></i></em><small>Vie</small></div>
+        <div><em><i style="height:70%" data-v="70%"></i></em><small>Sáb</small></div>
+        <div><em><i style="height:40%" data-v="40%"></i></em><small>Dom</small></div>
+      </div></article>
+    <article class="tarjeta"><h3>Empleados por departamento</h3>
+      <div class="dona-caja"><div class="dona"><span>128</span></div>
+        <ul class="leyenda"><li><b class="d1"></b>Cocina · 45%</li><li><b class="d2"></b>Salón · 30%</li><li><b class="d3"></b>Administración · 15%</li><li><b class="d4"></b>Logística · 10%</li></ul></div></article>
+  </section>
+  <section class="grid-2 ancho-izq">
+    <article class="tarjeta"><h3>Solicitudes recientes</h3><div class="scroll"><table class="resp">
+      <thead><tr><th>Empleado</th><th>Tipo</th><th>Fecha</th><th>Estado</th></tr></thead><tbody>
+      <tr><td data-label="Empleado">María Pérez</td><td data-label="Tipo">Vacaciones</td><td data-label="Fecha">10/12/26</td><td data-label="Estado"><span class="chip pend">Pendiente</span></td></tr>
+      <tr><td data-label="Empleado">José Rodríguez</td><td data-label="Tipo">Permiso médico</td><td data-label="Fecha">08/12/26</td><td data-label="Estado"><span class="chip ok">Aprobado</span></td></tr>
+      <tr><td data-label="Empleado">Ana Gómez</td><td data-label="Tipo">Cambio de turno</td><td data-label="Fecha">07/12/26</td><td data-label="Estado"><span class="chip pend">Pendiente</span></td></tr>
+      <tr><td data-label="Empleado">Luis Torres</td><td data-label="Tipo">Permiso personal</td><td data-label="Fecha">06/12/26</td><td data-label="Estado"><span class="chip no">Rechazado</span></td></tr>
+      </tbody></table></div></article>
+    <article class="tarjeta"><h3>Próximos cumpleaños</h3><ul class="cumples">
+      <li><span class="avatar">MP</span><div>María Pérez<small>9 de diciembre</small></div></li>
+      <li><span class="avatar">JR</span><div>José Rodríguez<small>14 de diciembre</small></div></li>
+      <li><span class="avatar">AG</span><div>Ana Gómez<small>21 de diciembre</small></div></li></ul></article>
+  </section>
+</main>
+
+<footer class="pie">
+  <span>© 2026 NOMBRE DE LA EMPRESA · RRHH Admin v1.0</span>
+  <nav><a href="#">Soporte</a><a href="#">Manual de usuario</a><a href="#">Términos y privacidad</a></nav>
+</footer>
+
+<script src="js/seguridad.js"></script>
+<script src="js/tablas.js"></script>
+</body>
+</html>

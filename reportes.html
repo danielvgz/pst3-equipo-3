@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reportes – RRHH</title>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("verificando")</script>
+</head>
+<body data-modulo="reportes" data-permiso-pagina="ver" data-reportes-historial>
+<input type="checkbox" id="nav-toggle" aria-label="Abrir menú">
+<header class="topbar">
+  <label class="hamb" for="nav-toggle" title="Menú">☰</label>
+  <div class="logo">RRHH<span>&nbsp;ADMIN</span></div>
+  <div class="titulo"><strong>NOMBRE DE LA EMPRESA</strong><small>Sucursal principal</small></div>
+  <div class="usuario">
+    <a class="icono" href="mensajes.html" title="Mensajes">✉<span class="punto">3</span></a>
+    <a class="icono" href="notificaciones.html" title="Notificaciones">🔔<span class="punto">5</span></a>
+    <a class="icono" href="#" title="Favoritos">★</a>
+    <details class="perfil">
+      <summary>
+        <span class="quien"><span data-usuario-nombre>NOMBRE USUARIO</span><br><small data-usuario-rol>Administrador</small></span>
+        <span class="avatar" data-usuario-iniciales>NU</span>
+      </summary>
+      <div class="desplegable">
+        <div class="cabecera">
+          <span class="avatar grande" data-usuario-iniciales>NU</span>
+          <strong data-usuario-nombre>NOMBRE USUARIO</strong>
+          <small data-usuario-correo>Administrador · usuario@empresa.com</small>
+        </div>
+        <a href="perfil.html">👤 Mi perfil</a>
+        <a href="cambiar-clave.html">🔑 Cambiar contraseña</a>
+        <a href="cambiar-sucursal.html">🏢 Cambiar sucursal</a>
+        <a href="preferencias.html">⚙ Preferencias</a>
+        <a href="ayuda.html">❓ Ayuda</a>
+        <hr>
+        <a href="login.html" class="salir" data-salir>⏻ Cerrar sesión</a>
+      </div>
+    </details>
+  </div>
+</header>
+<label class="velo" for="nav-toggle"></label>
+
+<nav class="menu">
+<input type="search" placeholder="Búsqueda">
+<h6>Menú Principal</h6>
+<a href="tablero.html">Tablero</a>
+<details data-grupo><summary>Empleados</summary>
+<a href="empleados.html" data-modulo="empleados">Fichas de empleados</a>
+<a href="contratos.html" data-modulo="empleados">Contratos</a>
+<a href="documentos.html" data-modulo="empleados">Documentos</a>
+</details>
+<details data-grupo><summary>Organización</summary>
+<a href="departamentos.html" data-modulo="organizacion">Departamentos</a>
+<a href="cargos.html" data-modulo="organizacion">Cargos</a>
+<a href="sucursales.html" data-modulo="organizacion">Sucursales</a>
+</details>
+<details data-grupo><summary>Asistencia</summary>
+<a href="horarios.html" data-modulo="asistencia">Horarios y turnos</a>
+<a href="marcaciones.html" data-modulo="asistencia">Marcaciones</a>
+<a href="ausencias.html" data-modulo="asistencia">Ausencias</a>
+</details>
+<details data-grupo><summary>Nómina</summary>
+<a href="conceptos.html" data-modulo="nomina">Conceptos</a>
+<a href="calculo-nomina.html" data-modulo="nomina">Cálculo de nómina</a>
+<a href="recibos.html" data-modulo="nomina">Recibos de pago</a>
+<a href="prestaciones.html" data-modulo="nomina">Prestaciones</a>
+</details>
+<details data-grupo><summary>Vacaciones y permisos</summary>
+<a href="solicitudes.html" data-modulo="vacaciones">Solicitudes</a>
+<a href="calendario.html" data-modulo="vacaciones">Calendario</a>
+<a href="saldos.html" data-modulo="vacaciones">Saldos</a>
+</details>
+<details data-grupo><summary>Reclutamiento</summary>
+<a href="vacantes.html" data-modulo="reclutamiento">Vacantes</a>
+<a href="candidatos.html" data-modulo="reclutamiento">Candidatos</a>
+</details>
+<details data-grupo><summary>Desempeño y capacitación</summary>
+<a href="evaluaciones.html" data-modulo="capacitacion">Evaluaciones</a>
+<a href="cursos.html" data-modulo="capacitacion">Cursos</a>
+</details>
+<a href="reportes.html" class="activo" data-modulo="reportes">Reportes</a>
+<details data-grupo><summary>Configuración</summary>
+<a href="usuarios.html" data-modulo="configuracion">Usuarios</a>
+<a href="perfiles.html" data-modulo="configuracion">Perfiles y permisos</a>
+<a href="auditoria.html" data-modulo="auditoria">Bitácora y auditoría</a>
+</details>
+<a class="salir-menu" href="login.html" data-salir>⏻ Cerrar sesión</a>
+</nav>
+
+<main>
+  <div class="migas"><a href="tablero.html">Inicio</a> / <b>Reportes</b></div>
+  <div class="pagina-titulo"><h1>Reportes</h1><div></div></div>
+<div class="cards">
+<article class="tarjeta"><h3>Listado de empleados</h3><p>Datos laborales y de contacto por departamento.</p><div class="botones"><a class="btn btn-p" href="#" data-reporte="empleados" data-formato="pdf" data-titulo="Listado de empleados" data-permiso="ejecutar">Generar (PDF)</a><a class="btn btn-s" href="#" data-reporte="empleados" data-formato="xlsx" data-titulo="Listado de empleados" data-permiso="ejecutar">⭳ Excel</a><a class="btn btn-s" href="#" data-reporte="empleados" data-formato="csv" data-titulo="Listado de empleados" data-permiso="ejecutar">⭳ CSV</a></div></article>
+<article class="tarjeta"><h3>Asistencia mensual</h3><p>Horas trabajadas, tardanzas y ausencias.</p><div class="botones"><a class="btn btn-p" href="#" data-reporte="marcaciones" data-formato="pdf" data-titulo="Asistencia mensual" data-permiso="ejecutar">Generar (PDF)</a><a class="btn btn-s" href="#" data-reporte="marcaciones" data-formato="xlsx" data-titulo="Asistencia mensual" data-permiso="ejecutar">⭳ Excel</a><a class="btn btn-s" href="#" data-reporte="marcaciones" data-formato="csv" data-titulo="Asistencia mensual" data-permiso="ejecutar">⭳ CSV</a></div></article>
+<article class="tarjeta"><h3>Resumen de nómina</h3><p>Asignaciones, deducciones y neto por periodo.</p><div class="botones"><a class="btn btn-p" href="#" data-reporte="recibos" data-formato="pdf" data-titulo="Resumen de nómina" data-permiso="ejecutar">Generar (PDF)</a><a class="btn btn-s" href="#" data-reporte="recibos" data-formato="xlsx" data-titulo="Resumen de nómina" data-permiso="ejecutar">⭳ Excel</a><a class="btn btn-s" href="#" data-reporte="recibos" data-formato="csv" data-titulo="Resumen de nómina" data-permiso="ejecutar">⭳ CSV</a></div></article>
+<article class="tarjeta"><h3>Vacaciones y permisos</h3><p>Saldos y solicitudes por empleado.</p><div class="botones"><a class="btn btn-p" href="#" data-reporte="solicitudes" data-formato="pdf" data-titulo="Vacaciones y permisos" data-permiso="ejecutar">Generar (PDF)</a><a class="btn btn-s" href="#" data-reporte="solicitudes" data-formato="xlsx" data-titulo="Vacaciones y permisos" data-permiso="ejecutar">⭳ Excel</a><a class="btn btn-s" href="#" data-reporte="solicitudes" data-formato="csv" data-titulo="Vacaciones y permisos" data-permiso="ejecutar">⭳ CSV</a></div></article>
+<article class="tarjeta"><h3>Rotación de personal</h3><p>Ingresos y retiros del año.</p><div class="botones"><a class="btn btn-p" href="#" data-reporte="empleados" data-formato="pdf" data-titulo="Rotación de personal" data-permiso="ejecutar">Generar (PDF)</a><a class="btn btn-s" href="#" data-reporte="empleados" data-formato="xlsx" data-titulo="Rotación de personal" data-permiso="ejecutar">⭳ Excel</a><a class="btn btn-s" href="#" data-reporte="empleados" data-formato="csv" data-titulo="Rotación de personal" data-permiso="ejecutar">⭳ CSV</a></div></article>
+<article class="tarjeta"><h3>Contratos por vencer</h3><p>Contratos con vencimiento en 60 días.</p><div class="botones"><a class="btn btn-p" href="#" data-reporte="contratos" data-formato="pdf" data-titulo="Contratos por vencer" data-filtrar="Por vencer,Vencido" data-permiso="ejecutar">Generar (PDF)</a><a class="btn btn-s" href="#" data-reporte="contratos" data-formato="xlsx" data-titulo="Contratos por vencer" data-filtrar="Por vencer,Vencido" data-permiso="ejecutar">⭳ Excel</a><a class="btn btn-s" href="#" data-reporte="contratos" data-formato="csv" data-titulo="Contratos por vencer" data-filtrar="Por vencer,Vencido" data-permiso="ejecutar">⭳ CSV</a></div></article>
+</div>
+<section class="tarjeta" aria-labelledby="titulo-historial-reportes">
+  <h2 id="titulo-historial-reportes">Historial de reportes</h2>
+  <p class="reportes-nota">Cada reporte queda disponible durante 30 días desde su generación. Los datos se conservan en este navegador; no se sincronizan con un servidor.</p>
+  <div id="mensaje-reportes" class="alerta" role="status" aria-live="polite" hidden></div>
+  <div class="scroll">
+    <table class="resp reportes-tabla" id="tabla-historial-reportes">
+      <thead><tr><th>Reporte</th><th>Formato</th><th>Estado</th><th>Autor</th><th>Fecha de generación</th><th>Vence</th><th class="num">Descargas</th><th>Archivo</th></tr></thead>
+      <tbody id="historial-reportes"></tbody>
+    </table>
+  </div>
+  <p id="sin-reportes" class="reportes-vacio" hidden>Aún no se han generado reportes.</p>
+</section>
+<script type="application/json" id="datos-reportes">{"contratos": {"titulo": "Contratos", "cols": ["N.º", "Empleado", "Tipo", "Inicio", "Vence", "Estado"], "filas": [["C-001", "María Pérez", "Indeterminado", "10/03/2024", "—", "Vigente"], ["C-002", "José Rodríguez", "Determinado", "01/06/2026", "31/12/2026", "Por vencer"], ["C-003", "Ana Gómez", "Indeterminado", "15/01/2025", "—", "Vigente"], ["C-004", "Luis Torres", "Por obra", "01/09/2026", "28/02/2027", "Vigente"], ["C-005", "Carla Mendoza", "Determinado", "01/01/2026", "30/11/2026", "Vencido"]]}, "empleados": {"titulo": "Fichas de empleados", "cols": ["Código", "Nombre", "Cargo", "Departamento", "Ingreso", "Estado"], "filas": [["E-100", "María Pérez", "Cocinera", "Cocina", "10/03/2024", "Activo"], ["E-101", "José Rodríguez", "Mesonero", "Salón", "11/03/2024", "Activo"], ["E-102", "Ana Gómez", "Cajera", "Administración", "12/03/2024", "Activo"], ["E-103", "Luis Torres", "Chofer", "Logística", "13/03/2024", "Activo"], ["E-104", "Carla Mendoza", "Parrillero", "Cocina", "14/03/2024", "Vacaciones"], ["E-105", "Pedro Silva", "Supervisor de salón", "Salón", "15/03/2024", "Activo"]]}, "marcaciones": {"titulo": "Marcaciones", "cols": ["Fecha", "Empleado", "Turno", "Entrada", "Salida", "Horas", "Estado"], "filas": [["05/12/2026", "María Pérez", "Mañana", "06:58", "15:02", "8,0", "A tiempo"], ["05/12/2026", "José Rodríguez", "Tarde", "15:12", "23:00", "7,8", "Tardanza"], ["05/12/2026", "Ana Gómez", "Mañana", "07:00", "15:05", "8,0", "A tiempo"], ["05/12/2026", "Luis Torres", "Mañana", "—", "—", "0,0", "Ausente"]]}, "recibos": {"titulo": "Recibos de pago", "cols": ["N.º", "Empleado", "Periodo", "Asignaciones", "Deducciones", "Neto", "Estado"], "filas": [["R-0451", "María Pérez", "Nov 2026 – Q2", "$ 185,00", "$ 8,00", "$ 177,00", "Pagado"], ["R-0452", "José Rodríguez", "Nov 2026 – Q2", "$ 175,00", "$ 7,50", "$ 167,50", "Pagado"], ["R-0453", "Ana Gómez", "Nov 2026 – Q2", "$ 205,00", "$ 8,25", "$ 196,75", "Por pagar"]]}, "solicitudes": {"titulo": "Solicitudes", "cols": ["N.º", "Empleado", "Tipo", "Desde", "Hasta", "Días", "Estado"], "filas": [["S-210", "María Pérez", "Vacaciones", "10/12/2026", "24/12/2026", "15", "Pendiente"], ["S-209", "José Rodríguez", "Permiso médico", "08/12/2026", "09/12/2026", "2", "Aprobado"], ["S-208", "Ana Gómez", "Cambio de turno", "07/12/2026", "07/12/2026", "1", "Pendiente"], ["S-207", "Luis Torres", "Permiso personal", "06/12/2026", "06/12/2026", "1", "Rechazado"]]}}</script>
+</main>
+
+<footer class="pie">
+  <span>© 2026 NOMBRE DE LA EMPRESA · RRHH Admin v1.0</span>
+  <nav><a href="#">Soporte</a><a href="#">Manual de usuario</a><a href="#">Términos y privacidad</a></nav>
+</footer>
+
+<script src="js/seguridad.js"></script>
+<script src="js/tablas.js"></script>
+<script src="js/reportes-historial.js"></script>
+</body>
+</html>

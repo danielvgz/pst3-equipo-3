@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario – RRHH</title>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("verificando")</script>
+</head>
+<body data-modulo="vacaciones" data-permiso-pagina="ver">
+<input type="checkbox" id="nav-toggle" aria-label="Abrir menú">
+<header class="topbar">
+  <label class="hamb" for="nav-toggle" title="Menú">☰</label>
+  <div class="logo">RRHH<span>&nbsp;ADMIN</span></div>
+  <div class="titulo"><strong>NOMBRE DE LA EMPRESA</strong><small>Sucursal principal</small></div>
+  <div class="usuario">
+    <a class="icono" href="mensajes.html" title="Mensajes">✉<span class="punto">3</span></a>
+    <a class="icono" href="notificaciones.html" title="Notificaciones">🔔<span class="punto">5</span></a>
+    <a class="icono" href="#" title="Favoritos">★</a>
+    <details class="perfil">
+      <summary>
+        <span class="quien"><span data-usuario-nombre>NOMBRE USUARIO</span><br><small data-usuario-rol>Administrador</small></span>
+        <span class="avatar" data-usuario-iniciales>NU</span>
+      </summary>
+      <div class="desplegable">
+        <div class="cabecera">
+          <span class="avatar grande" data-usuario-iniciales>NU</span>
+          <strong data-usuario-nombre>NOMBRE USUARIO</strong>
+          <small data-usuario-correo>Administrador · usuario@empresa.com</small>
+        </div>
+        <a href="perfil.html">👤 Mi perfil</a>
+        <a href="cambiar-clave.html">🔑 Cambiar contraseña</a>
+        <a href="cambiar-sucursal.html">🏢 Cambiar sucursal</a>
+        <a href="preferencias.html">⚙ Preferencias</a>
+        <a href="ayuda.html">❓ Ayuda</a>
+        <hr>
+        <a href="login.html" class="salir" data-salir>⏻ Cerrar sesión</a>
+      </div>
+    </details>
+  </div>
+</header>
+<label class="velo" for="nav-toggle"></label>
+
+<nav class="menu">
+<input type="search" placeholder="Búsqueda">
+<h6>Menú Principal</h6>
+<a href="tablero.html">Tablero</a>
+<details data-grupo><summary>Empleados</summary>
+<a href="empleados.html" data-modulo="empleados">Fichas de empleados</a>
+<a href="contratos.html" data-modulo="empleados">Contratos</a>
+<a href="documentos.html" data-modulo="empleados">Documentos</a>
+</details>
+<details data-grupo><summary>Organización</summary>
+<a href="departamentos.html" data-modulo="organizacion">Departamentos</a>
+<a href="cargos.html" data-modulo="organizacion">Cargos</a>
+<a href="sucursales.html" data-modulo="organizacion">Sucursales</a>
+</details>
+<details data-grupo><summary>Asistencia</summary>
+<a href="horarios.html" data-modulo="asistencia">Horarios y turnos</a>
+<a href="marcaciones.html" data-modulo="asistencia">Marcaciones</a>
+<a href="ausencias.html" data-modulo="asistencia">Ausencias</a>
+</details>
+<details data-grupo><summary>Nómina</summary>
+<a href="conceptos.html" data-modulo="nomina">Conceptos</a>
+<a href="calculo-nomina.html" data-modulo="nomina">Cálculo de nómina</a>
+<a href="recibos.html" data-modulo="nomina">Recibos de pago</a>
+<a href="prestaciones.html" data-modulo="nomina">Prestaciones</a>
+</details>
+<details open data-grupo><summary>Vacaciones y permisos</summary>
+<a href="solicitudes.html" data-modulo="vacaciones">Solicitudes</a>
+<a href="calendario.html" class="activo" data-modulo="vacaciones">Calendario</a>
+<a href="saldos.html" data-modulo="vacaciones">Saldos</a>
+</details>
+<details data-grupo><summary>Reclutamiento</summary>
+<a href="vacantes.html" data-modulo="reclutamiento">Vacantes</a>
+<a href="candidatos.html" data-modulo="reclutamiento">Candidatos</a>
+</details>
+<details data-grupo><summary>Desempeño y capacitación</summary>
+<a href="evaluaciones.html" data-modulo="capacitacion">Evaluaciones</a>
+<a href="cursos.html" data-modulo="capacitacion">Cursos</a>
+</details>
+<a href="reportes.html" data-modulo="reportes">Reportes</a>
+<details data-grupo><summary>Configuración</summary>
+<a href="usuarios.html" data-modulo="configuracion">Usuarios</a>
+<a href="perfiles.html" data-modulo="configuracion">Perfiles y permisos</a>
+<a href="auditoria.html" data-modulo="auditoria">Bitácora y auditoría</a>
+</details>
+<a class="salir-menu" href="login.html" data-salir>⏻ Cerrar sesión</a>
+</nav>
+
+<main>
+  <div class="migas"><a href="tablero.html">Inicio</a> / Vacaciones y permisos / <b>Calendario</b></div>
+  <div class="pagina-titulo"><h1>Calendario</h1><div><div class="botones"><a class="btn btn-p" href="solicitudes-nuevo.html" data-permiso="crear">+ Nueva solicitud</a><a class="btn btn-m" href="#m-nuevo" data-permiso="crear">+ Nueva solicitud (modal)</a></div></div></div>
+<section class="tarjeta"><div class="toolbar"><a class="btn btn-s" href="#">‹</a><strong style="font-size:16px">Diciembre 2026</strong><a class="btn btn-s" href="#">›</a></div><div class="cal">
+<div class="dia-nombre">Lun</div>
+<div class="dia-nombre">Mar</div>
+<div class="dia-nombre">Mié</div>
+<div class="dia-nombre">Jue</div>
+<div class="dia-nombre">Vie</div>
+<div class="dia-nombre">Sáb</div>
+<div class="dia-nombre">Dom</div>
+<div class="dia vacio"></div>
+<div class="dia"><b>1</b></div>
+<div class="dia"><b>2</b></div>
+<div class="dia"><b>3</b></div>
+<div class="dia"><b>4</b></div>
+<div class="dia hoy"><b>5</b></div>
+<div class="dia"><b>6</b></div>
+<div class="dia"><b>7</b><span class="ev p">A. Gómez · cambio turno</span></div>
+<div class="dia"><b>8</b><span class="ev m">J. Rodríguez · médico</span></div>
+<div class="dia"><b>9</b><span class="ev m">J. Rodríguez · médico</span></div>
+<div class="dia"><b>10</b><span class="ev v">María Pérez · vacaciones</span></div>
+<div class="dia"><b>11</b><span class="ev v">María Pérez · vacaciones</span></div>
+<div class="dia"><b>12</b></div>
+<div class="dia"><b>13</b></div>
+<div class="dia"><b>14</b></div>
+<div class="dia"><b>15</b></div>
+<div class="dia"><b>16</b></div>
+<div class="dia"><b>17</b></div>
+<div class="dia"><b>18</b></div>
+<div class="dia"><b>19</b></div>
+<div class="dia"><b>20</b></div>
+<div class="dia"><b>21</b><span class="ev v">C. Mendoza · vacaciones</span></div>
+<div class="dia"><b>22</b></div>
+<div class="dia"><b>23</b></div>
+<div class="dia"><b>24</b></div>
+<div class="dia"><b>25</b></div>
+<div class="dia"><b>26</b></div>
+<div class="dia"><b>27</b></div>
+<div class="dia"><b>28</b></div>
+<div class="dia"><b>29</b></div>
+<div class="dia"><b>30</b></div>
+<div class="dia"><b>31</b></div>
+<div class="dia vacio"></div>
+<div class="dia vacio"></div>
+<div class="dia vacio"></div>
+</div><p style="margin-top:12px;font-size:12px;color:#666"><span class="chip ok">Vacaciones</span> <span class="chip info">Permiso médico</span> <span class="chip pend">Otros permisos</span></p></section>
+</main>
+
+<footer class="pie">
+  <span>© 2026 NOMBRE DE LA EMPRESA · RRHH Admin v1.0</span>
+  <nav><a href="#">Soporte</a><a href="#">Manual de usuario</a><a href="#">Términos y privacidad</a></nav>
+</footer>
+<div class="modal" id="m-nuevo" role="dialog" aria-label="Nueva solicitud">
+<a class="modal-fondo" href="#" aria-label="Cerrar"></a>
+<div class="modal-caja"><div class="modal-cab"><h2>Nueva solicitud</h2><a href="#" title="Cerrar">✕</a></div>
+<form class="validar" novalidate>
+<div class="modal-cuerpo"><div class="fila" style="--c:2"><div><label for="c490">Empleado <i>*</i></label><select class="campo" id="c490" name="empleado" required><option>María Pérez</option><option>José Rodríguez</option><option>Ana Gómez</option></select></div><div><label for="c491">Tipo <i>*</i></label><select class="campo" id="c491" name="tipo" required><option>Vacaciones</option><option>Permiso médico</option><option>Permiso personal</option><option>Cambio de turno</option></select></div><div><label for="c492">Desde <i>*</i></label><input class="campo" id="c492" name="desde" type="date" value="" placeholder="" required></div><div><label for="c493">Hasta <i>*</i></label><input class="campo" id="c493" name="hasta" type="date" value="" placeholder="" required></div></div><div class="fila" style="--c:1"><div><label for="c494">Motivo</label><textarea class="campo" id="c494" name="motivo" maxlength="500" placeholder=""></textarea></div></div></div>
+<div class="modal-pie"><a class="btn btn-s" href="#">Cancelar</a><button class="btn btn-p" type="submit" data-permiso="crear">Guardar</button></div>
+</form></div></div>
+
+<script src="js/seguridad.js"></script>
+<script src="js/tablas.js"></script>
+</body>
+</html>

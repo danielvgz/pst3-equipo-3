@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iniciar sesión – RRHH</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth" data-publica>
+<div class="auth-wrap">
+  <section class="auth-marca">
+    <div class="logo-g">RRHH ADMIN</div>
+    <h1>Gestión de recursos humanos en un solo lugar</h1>
+    <p>Empleados, asistencia, nómina, vacaciones y reclutamiento para nombre de la empresa.</p>
+  </section>
+  <section class="auth-form">
+    <div class="auth-caja">
+      <h2>Iniciar sesión</h2>
+      <p class="sub">Ingrese su correo y contraseña.</p>
+      <div id="aviso-motivo" hidden></div>
+      <form class="validar" novalidate data-flujo="login">
+        <div class="fila" style="--c:1"><div><label for="c707">Correo electrónico <i>*</i></label><input class="campo" id="c707" name="correo" type="email" value="" placeholder="usuario@empresa.com" maxlength="120" autocomplete="email" required autocomplete="username"></div><div><label for="c708">Contraseña <i>*</i></label><input class="campo" id="c708" name="clave" type="password" value="" placeholder="••••••••" minlength="8" maxlength="64" required autocomplete="current-password"></div></div>
+        <button class="btn btn-p" type="submit">Ingresar</button>
+        <div class="auth-links"><a href="recuperar-clave.html">¿Olvidó su contraseña?</a></div>
+      </form>
+      <details class="demo-cuentas"><summary>Cuentas de demostración</summary>
+        <table><thead><tr><th>Correo</th><th>Clave</th><th>Perfil</th></tr></thead><tbody>
+        <tr><td>admin@empresa.com</td><td>Admin2026!</td><td>ADMIN</td></tr>
+        <tr><td>rrhh@empresa.com</td><td>Rrhh2026!</td><td>RRHH</td></tr>
+        <tr><td>supervisor@empresa.com</td><td>Super2026!</td><td>SUPERVISOR</td></tr>
+        <tr><td>consulta@empresa.com</td><td>Consulta2026!</td><td>CONSULTA</td></tr>
+        <tr><td>nuevo@empresa.com</td><td>Temporal1!</td><td>Primer acceso</td></tr>
+        </tbody></table>
+        <p>Código de verificación de demostración: <strong>123456</strong></p>
+        <p><a href="tablero.html" data-demo-entrar style="color:var(--azul)">Entrar sin datos (demo) →</a></p>
+      </details>
+    </div>
+    <div class="auth-pie">© 2026 NOMBRE DE LA EMPRESA · RRHH Admin v1.0</div>
+  </section>
+</div>
+<script src="js/seguridad.js"></script>
+</body>
+</html>

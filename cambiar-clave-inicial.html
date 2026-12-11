@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cambio de contraseña inicial – RRHH</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth" data-publica data-requiere="pendiente">
+<div class="auth-wrap">
+  <section class="auth-marca">
+    <div class="logo-g">RRHH ADMIN</div>
+    <h1>Gestión de recursos humanos en un solo lugar</h1>
+    <p>Empleados, asistencia, nómina, vacaciones y reclutamiento para nombre de la empresa.</p>
+  </section>
+  <section class="auth-form">
+    <div class="auth-caja">
+      <h2>Cambie su contraseña</h2>
+      <div class="alerta aviso">Es su primer acceso. Por seguridad debe reemplazar la contraseña temporal antes de continuar.</div>
+      <form class="validar" novalidate data-flujo="clave-inicial">
+        <div class="fila" style="--c:1"><div><label for="c710">Contraseña nueva <i>*</i></label><input class="campo" id="c710" name="nueva" type="password" value="" placeholder="" minlength="8" maxlength="64" required data-regla="clave" data-distinto-temporal="1" autocomplete="new-password"></div><div><label for="c711">Confirmar contraseña nueva <i>*</i></label><input class="campo" id="c711" name="confirmar" type="password" value="" placeholder="" minlength="8" maxlength="64" required data-igual="nueva" autocomplete="new-password"></div></div>
+        <ul class="reglas" data-para="nueva"><li data-regla="len">Mínimo 8 caracteres</li><li data-regla="may">Una mayúscula</li><li data-regla="min">Una minúscula</li><li data-regla="num">Un número</li><li data-regla="sim">Un símbolo (por ejemplo ! # $ %)</li></ul>
+        <button class="btn btn-p" type="submit" style="margin-top:14px">Guardar y continuar</button>
+      </form>
+    </div>
+    <div class="auth-pie">© 2026 NOMBRE DE LA EMPRESA · RRHH Admin v1.0</div>
+  </section>
+</div>
+<script src="js/seguridad.js"></script>
+</body>
+</html>

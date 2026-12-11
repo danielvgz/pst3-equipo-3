@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verificación en dos pasos – RRHH</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth" data-publica data-requiere="pendiente">
+<div class="auth-wrap">
+  <section class="auth-marca">
+    <div class="logo-g">RRHH ADMIN</div>
+    <h1>Gestión de recursos humanos en un solo lugar</h1>
+    <p>Empleados, asistencia, nómina, vacaciones y reclutamiento para nombre de la empresa.</p>
+  </section>
+  <section class="auth-form">
+    <div class="auth-caja">
+      <h2>Verificación en dos pasos</h2>
+      <p class="sub">Abra <strong>Google Authenticator</strong> e ingrese el código de 6 dígitos de «RRHH Admin».</p>
+      <form class="validar" novalidate data-flujo="codigo">
+        <div class="fila" style="--c:1"><div><label for="codigo">Código de verificación <i>*</i></label><input class="campo codigo" id="codigo" name="codigo" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" data-msg="Ingrese los 6 dígitos del código" placeholder="000000"></div></div>
+        <button class="btn btn-p" type="submit">Verificar</button>
+        <div class="auth-links"><a href="codigo-recuperacion.html">Usar un código de recuperación</a><a href="login.html">← Cancelar</a></div>
+      </form>
+      <p class="auth-nota">Demostración: el código 123456 siempre es válido.</p>
+    </div>
+    <div class="auth-pie">© 2026 NOMBRE DE LA EMPRESA · RRHH Admin v1.0</div>
+  </section>
+</div>
+<script src="js/seguridad.js"></script>
+</body>
+</html>

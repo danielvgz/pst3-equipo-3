@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Código de recuperación – RRHH</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth" data-publica data-requiere="pendiente">
+<div class="auth-wrap">
+  <section class="auth-marca">
+    <div class="logo-g">RRHH ADMIN</div>
+    <h1>Gestión de recursos humanos en un solo lugar</h1>
+    <p>Empleados, asistencia, nómina, vacaciones y reclutamiento para nombre de la empresa.</p>
+  </section>
+  <section class="auth-form">
+    <div class="auth-caja">
+      <h2>Código de recuperación</h2>
+      <p class="sub">Si no tiene acceso a su autenticador, use uno de los códigos de recuperación que guardó. Cada código sirve <strong>una sola vez</strong>.</p>
+      <form class="validar" novalidate data-flujo="recuperacion">
+        <div class="fila" style="--c:1"><div><label for="recuperacion">Código de recuperación <i>*</i></label><input class="campo codigo" id="recuperacion" name="recuperacion" required inputmode="text" autocomplete="off" pattern="[A-Za-z0-9]{4}-[A-Za-z0-9]{4}" maxlength="9" data-msg="Formato: XXXX-XXXX (letras y números)" placeholder="XXXX-XXXX"></div></div>
+        <button class="btn btn-p" type="submit">Acceder</button>
+        <div class="auth-links"><a href="verificar-codigo.html">← Usar el código del autenticador</a></div>
+      </form>
+      <p class="auth-nota">Demostración: pruebe ABCD-1234 (se consume al usarlo).</p>
+    </div>
+    <div class="auth-pie">© 2026 NOMBRE DE LA EMPRESA · RRHH Admin v1.0</div>
+  </section>
+</div>
+<script src="js/seguridad.js"></script>
+</body>
+</html>

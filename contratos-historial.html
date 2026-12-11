@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historial de contratos – RRHH</title>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("verificando")</script>
+</head>
+<body data-modulo="empleados" data-permiso-pagina="ver">
+<input type="checkbox" id="nav-toggle" aria-label="Abrir menú">
+<header class="topbar">
+  <label class="hamb" for="nav-toggle" title="Menú">☰</label>
+  <div class="logo">RRHH<span>&nbsp;ADMIN</span></div>
+  <div class="titulo"><strong>NOMBRE DE LA EMPRESA</strong><small>Sucursal principal</small></div>
+</header>
+<label class="velo" for="nav-toggle"></label>
+<nav class="menu">
+  <h6>Menú Principal</h6>
+  <a href="tablero.html">Tablero</a>
+  <details open data-grupo><summary>Empleados</summary>
+    <a href="empleados.html" data-modulo="empleados">Fichas de empleados</a>
+    <a href="contratos.html" class="activo" data-modulo="empleados">Contratos</a>
+    <a href="documentos.html" data-modulo="empleados">Documentos</a>
+  </details>
+</nav>
+<main>
+  <div class="migas"><a href="tablero.html">Inicio</a> / Empleados / <a href="contratos.html">Contratos</a> / <b>Historial</b></div>
+  <div class="pagina-titulo"><h1>Historial de contratos por trabajador</h1><div></div></div>
+  <section class="tarjeta">
+    <div class="toolbar">
+      <div class="grupo" style="min-width:280px">
+        <label for="empleado-historial">Trabajador</label>
+        <select class="campo" id="empleado-historial">
+          <option value="">Todos los trabajadores</option>
+        </select>
+      </div>
+    </div>
+    <div class="scroll">
+      <table class="resp" id="tabla-historial-contratos">
+        <thead><tr><th>Fecha</th><th>Contrato</th><th>Trabajador</th><th>Acción</th><th>Detalle</th><th>Usuario</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+  <div class="acciones"><a class="btn btn-s" href="contratos.html">Volver a contratos</a></div>
+</main>
+<footer class="pie">
+  <span>© 2026 NOMBRE DE LA EMPRESA · RRHH Admin v1.0</span>
+</footer>
+<script src="js/seguridad.js"></script>
+<script src="js/tablas.js"></script>
+</body>
+</html>

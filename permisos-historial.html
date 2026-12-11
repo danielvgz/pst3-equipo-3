@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historial de permisos – RRHH</title>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("verificando")</script>
+</head>
+<body data-modulo="configuracion" data-permiso-pagina="ver">
+<input type="checkbox" id="nav-toggle" aria-label="Abrir menú">
+<header class="topbar">
+  <label class="hamb" for="nav-toggle" title="Menú">☰</label>
+  <div class="logo">RRHH<span>&nbsp;ADMIN</span></div>
+  <div class="titulo"><strong>NOMBRE DE LA EMPRESA</strong><small>Sucursal principal</small></div>
+</header>
+<label class="velo" for="nav-toggle"></label>
+<nav class="menu">
+  <h6>Menú Principal</h6>
+  <a href="tablero.html">Tablero</a>
+  <details open data-grupo><summary>Configuración</summary>
+    <a href="usuarios.html" data-modulo="configuracion">Usuarios</a>
+    <a href="perfiles.html" class="activo" data-modulo="configuracion">Perfiles y permisos</a>
+    <a href="auditoria.html" data-modulo="auditoria">Bitácora y auditoría</a>
+  </details>
+</nav>
+<main>
+  <div class="migas"><a href="tablero.html">Inicio</a> / Configuración / <a href="perfiles.html">Perfiles y permisos</a> / <b>Historial</b></div>
+  <div class="pagina-titulo"><h1>Historial de permisos otorgados y revocados</h1><div></div></div>
+  <section class="tarjeta">
+    <div class="toolbar">
+      <div class="grupo">
+        <label for="filtro-perfil-permisos">Perfil</label>
+        <select class="campo" id="filtro-perfil-permisos">
+          <option value="">Todos los perfiles</option>
+        </select>
+      </div>
+      <div class="grupo">
+        <label for="filtro-movimiento-permisos">Movimiento</label>
+        <select class="campo" id="filtro-movimiento-permisos">
+          <option value="">Todos los movimientos</option>
+          <option value="Otorgado">Otorgados</option>
+          <option value="Revocado">Revocados</option>
+        </select>
+      </div>
+    </div>
+    <div class="scroll">
+      <table class="resp" id="tabla-historial-permisos">
+        <thead><tr><th>Fecha</th><th>Usuario</th><th>Perfil</th><th>Módulo</th><th>Permiso</th><th>Movimiento</th><th>Detalle</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+  <div class="acciones"><a class="btn btn-s" href="perfiles.html">Volver a perfiles</a></div>
+</main>
+<footer class="pie"><span>© 2026 NOMBRE DE LA EMPRESA · RRHH Admin v1.0</span></footer>
+<script src="js/seguridad.js"></script>
+<script src="js/tablas.js"></script>
+</body>
+</html>
