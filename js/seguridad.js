@@ -1,5 +1,5 @@
 /*
- * RRHH Admin – seguridad del lado del navegador (DEMOSTRACIÓN)
+ * RRHH Admin – interfaz de sesión y flujos de demostración
  * ---------------------------------------------------------------------------
  * Este archivo simula sesión, permisos, 2FA y bitácora para que la plantilla
  * funcione sin servidor. NADA de esto es seguridad real: todo lo que está en
@@ -15,7 +15,7 @@
     avisoSeg: 60,            // aviso previo: segundos antes del cierre
     intentosMax: 5,          // intentos fallidos antes de bloquear
     bloqueoMin: 15,          // minutos de bloqueo
-    demo: true,              // acepta el código 123456 (poner false al publicar)
+    demo: false,
     codigoDemo: '123456',
     secretoTotp: 'JBSWY3DPEHPK3PXP' // el mismo del QR de configurar-2fa.html (demo)
   };
@@ -35,11 +35,17 @@
   var MODS = ['empleados', 'organizacion', 'asistencia', 'nomina', 'vacaciones', 'reclutamiento', 'capacitacion', 'reportes', 'configuracion', 'auditoria'];
   function perfil(def) { var o = {}; MODS.forEach(function (m) { o[m] = def[m] || {}; }); return o; }
 
+  function conAprobacion(permisos) {
+    permisos.aprobar = true;
+    return permisos;
+  }
   var PERFILES = {
-    ADMIN: perfil({ empleados: todos(), organizacion: todos(), asistencia: todos(), nomina: todos(), vacaciones: todos(), reclutamiento: todos(), capacitacion: todos(), reportes: todos(), configuracion: todos(), auditoria: todos() }),
-    RRHH: perfil({ empleados: solo(['ver', 'crear', 'actualizar']), organizacion: solo(['ver', 'crear', 'actualizar']), asistencia: todos(), nomina: solo(['ver', 'ejecutar']), vacaciones: todos(), reclutamiento: todos(), capacitacion: todos(), reportes: solo(['ver', 'ejecutar']) }),
-    SUPERVISOR: perfil({ empleados: solo(['ver']), organizacion: solo(['ver']), asistencia: solo(['ver', 'crear', 'actualizar']), vacaciones: solo(['ver', 'actualizar']), capacitacion: solo(['ver']), reportes: solo(['ver']) }),
-    CONSULTA: perfil({ empleados: solo(['ver']), organizacion: solo(['ver']), asistencia: solo(['ver']), vacaciones: solo(['ver']), reclutamiento: solo(['ver']), capacitacion: solo(['ver']), reportes: solo(['ver']) })
+    RRHH: perfil({ empleados: todos(), organizacion: todos(), asistencia: todos(), nomina: solo(['ver', 'ejecutar']), vacaciones: todos(), reclutamiento: todos(), capacitacion: todos(), reportes: solo(['ver', 'ejecutar']), configuracion: solo(['ver']) }),
+    DIRECCION: perfil({ empleados: solo(['ver']), organizacion: solo(['ver']), asistencia: solo(['ver']), nomina: conAprobacion(solo(['ver', 'ejecutar'])), vacaciones: solo(['ver']), reclutamiento: solo(['ver']), capacitacion: solo(['ver']), reportes: solo(['ver', 'ejecutar']) }),
+    SUPERVISOR: perfil({ empleados: solo(['ver']), asistencia: solo(['ver']), vacaciones: solo(['ver', 'actualizar']), reportes: solo(['ver']) }),
+    CONSULTA: perfil({ empleados: solo(['ver']), organizacion: solo(['ver']), asistencia: solo(['ver']), vacaciones: solo(['ver']), reclutamiento: solo(['ver']), capacitacion: solo(['ver']), reportes: solo(['ver']) }),
+    EMPLEADOS: perfil({ empleados: solo(['ver', 'actualizar']), organizacion: {}, asistencia: {}, nomina: {}, vacaciones: solo(['ver', 'crear']), reclutamiento: {}, capacitacion: {}, reportes: solo(['ver']), configuracion: {}, auditoria: {} }),
+    ADMIN: perfil({ empleados: todos(), organizacion: todos(), asistencia: todos(), nomina: conAprobacion(todos()), vacaciones: todos(), reclutamiento: todos(), capacitacion: todos(), reportes: todos(), configuracion: todos(), auditoria: todos() })
   };
 
   /* Usuarios de demostración */
@@ -56,6 +62,7 @@
   var body = document.body;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function modoDemo() { return !!(window.RRHH_CONFIG && window.RRHH_CONFIG.demoMode === true); }
   function leer(k, sess) { try { return JSON.parse((sess ? sessionStorage : localStorage).getItem(k)); } catch (e) { return null; } }
   function guardar(k, v, sess) { try { (sess ? sessionStorage : localStorage).setItem(k, JSON.stringify(v)); } catch (e) { /* almacenamiento no disponible */ } }
   function borrar(k, sess) { try { (sess ? sessionStorage : localStorage).removeItem(k); } catch (e) { /* nada */ } }
@@ -158,8 +165,17 @@
   function cerrarSesion(motivo) {
     var s = sesion();
     if (s) log(motivo === 'inactividad' ? 'Cierre por inactividad' : 'Cierre de sesión', '', 'Exitoso');
-    borrar(K.sesion); borrar(K.actividad); borrar(K.pend, true);
-    location.replace('login.html?motivo=' + (motivo || 'salir'));
+    function finalizar() {
+      borrar(K.sesion); borrar(K.actividad); borrar(K.pend, true);
+      location.replace('login.html?motivo=' + (motivo || 'salir'));
+    }
+    if (!modoDemo() && window.RrhhApi) {
+      window.RrhhApi.post('/auth/logout', {}).then(finalizar).catch(function () {
+        toast('No se pudo confirmar el cierre de sesión con el servidor. Intente nuevamente.', 'error');
+      });
+      return;
+    }
+    finalizar();
   }
   function toast(msg, tipo) {
     var t = document.createElement('div');
@@ -195,7 +211,7 @@
     });
   }
   function validarTotp(codigo) {
-    if (CFG.demo && codigo === CFG.codigoDemo) return Promise.resolve(true);
+    if (modoDemo() && codigo === CFG.codigoDemo) return Promise.resolve(true);
     if (!(window.crypto && crypto.subtle)) return Promise.resolve(false);
     var c = Math.floor(Date.now() / 30000);
     return Promise.all([c - 1, c, c + 1].map(function (x) { return totp(CFG.secretoTotp, x); })).then(function (l) { return l.indexOf(codigo) >= 0; });
@@ -285,6 +301,61 @@
     return l;
   }
 
+  function enviarLoginServidor(form, valores) {
+    var boton = $('button[type="submit"]', form);
+    var codigo = $('#codigo-login', form);
+    var mfa = form.getAttribute('data-paso-auth') === 'mfa';
+    var operacion = mfa
+      ? window.RrhhApi.post('/auth/verify-mfa', { code: valores.codigo })
+      : window.RrhhApi.post('/auth/login', { email: valores.correo, password: valores.clave });
+
+    form.setAttribute('aria-busy', 'true');
+    if (boton) { boton.disabled = true; boton.textContent = 'Verificando…'; }
+
+    operacion.then(function (resultado) {
+      if (resultado && resultado.mfa_required) {
+        form.setAttribute('data-paso-auth', 'mfa');
+        $('#credenciales-login', form).hidden = true;
+        $('#campo-codigo', form).hidden = false;
+        codigo.required = true;
+        form.setAttribute('data-texto-submit', 'Verificar código');
+        if (boton) boton.textContent = 'Verificar código';
+        alerta(form, 'Ingrese el código de seis dígitos de su autenticador.');
+        codigo.focus();
+        return;
+      }
+
+      var usuario = resultado && resultado.user;
+      if (!usuario || !usuario.email || !usuario.role) {
+        throw new Error('El servidor devolvió una respuesta de autenticación incompleta.');
+      }
+
+      crearSesion({ email: usuario.email, nombre: usuario.name, perfil: usuario.role });
+      if (usuario.must_change_password) {
+        guardar(K.pend, {
+          email: usuario.email,
+          nombre: usuario.name,
+          perfil: usuario.role,
+          primerAcceso: true
+        }, true);
+        irA('cambiar-clave-inicial.html');
+        return;
+      }
+      location.href = 'tablero.html';
+    }).catch(function (error) {
+      var errores = error && error.errors || {};
+      var clave = Object.keys(errores)[0];
+      var detalle = clave && errores[clave];
+      alerta(form, Array.isArray(detalle) ? detalle[0] : (error.message || 'No se pudo iniciar sesión.'), 'error');
+    }).finally(function () {
+      form.removeAttribute('aria-busy');
+      if (boton) {
+        boton.disabled = false;
+        boton.textContent = form.getAttribute('data-texto-submit') || 'Ingresar';
+      }
+    });
+  }
+
   var FLUJOS = {
     'guardar-permisos': function (form, v) {
       var perfil = v.nombre || v.perfil || 'Perfil';
@@ -334,6 +405,7 @@
       irA('contratos.html', 900);
     },
     login: function (form, v) {
+      if (!modoDemo()) { enviarLoginServidor(form, v); return; }
       var min = bloqueado();
       if (min) { alerta(form, 'Cuenta bloqueada temporalmente por intentos fallidos. Intente de nuevo en ' + min + ' min.'); log('Intento bloqueado', v.correo, 'Denegado'); return; }
       var u = USUARIOS[v.correo.toLowerCase()];
@@ -374,6 +446,22 @@
       irA('tablero.html');
     },
     'clave-inicial': function (form, v) {
+      if (!modoDemo()) {
+        window.RrhhApi.post('/auth/change-password', {
+          password: v.nueva,
+          password_confirmation: v.confirmar
+        }).then(function () {
+          borrar(K.pend, true);
+          toast('Contraseña actualizada correctamente');
+          irA('tablero.html');
+        }).catch(function (error) {
+          var errores = error && error.errors || {};
+          var clave = Object.keys(errores)[0];
+          var detalle = clave && errores[clave];
+          alerta(form, Array.isArray(detalle) ? detalle[0] : (error.message || 'No se pudo actualizar la contraseña.'), 'error');
+        });
+        return;
+      }
       var p = pendiente(); p.claveCambiada = true; guardar(K.pend, p, true);
       log('Cambio obligatorio de contraseña inicial', '', 'Exitoso');
       irA('configurar-2fa.html');
@@ -456,6 +544,9 @@
       if (!tienePermiso(mod, el.getAttribute('data-permiso'))) {
         el.hidden = true; el.setAttribute('aria-hidden', 'true'); el.setAttribute('tabindex', '-1'); el.classList.add('sin-permiso');
       }
+    });
+    $$('[data-permiso-modulo]').forEach(function (el) {
+      if (!tienePermiso(el.getAttribute('data-permiso-modulo'), 'ver')) el.hidden = true;
     });
     $$('.menu a[data-modulo]').forEach(function (a) { if (!tienePermiso(a.getAttribute('data-modulo'), 'ver')) a.hidden = true; });
     $$('.menu details[data-grupo]').forEach(function (d) { if (!$$('a', d).some(function (a) { return !a.hidden; })) d.hidden = true; });
@@ -624,7 +715,7 @@
     var historial = leerHistorialPermisos();
     var perfiles = [];
     historial.forEach(function (e) { if (perfiles.indexOf(e.perfil) < 0) perfiles.push(e.perfil); });
-    ['ADMIN', 'RRHH', 'SUPERVISOR', 'CONSULTA'].forEach(function (nombre) {
+    ['RRHH', 'DIRECCION', 'EMPLEADOS'].forEach(function (nombre) {
       if (perfiles.indexOf(nombre) < 0) perfiles.push(nombre);
     });
     perfiles.forEach(function (nombre) {
@@ -794,12 +885,15 @@
       inactividad: ['Su sesión se cerró por ' + CFG.inactividadMin + ' minutos de inactividad. Inicie sesión nuevamente.', 'aviso'],
       vencida: ['Su sesión venció. Inicie sesión nuevamente.', 'aviso'],
       salir: ['Cerró sesión correctamente.', 'ok'],
-      bloqueo: ['Demasiados intentos fallidos. Intente más tarde.', 'error']
+      bloqueo: ['Demasiados intentos fallidos. Intente más tarde.', 'error'],
+      sesion: ['La sesión no está activa. Inicie sesión nuevamente.', 'aviso'],
+      api: ['No se pudo validar la sesión con el servidor. Verifique que la API esté disponible.', 'error']
     }[params().get('motivo')];
     if (t) { el.className = 'alerta ' + t[1]; el.textContent = t[0]; el.hidden = false; }
   }
   function pintarCodigos() {
     var ul = $('#lista-codigos'); if (!ul) return;
+    if (!CFG.demo) { ul.innerHTML = ''; return; }
     var l = leer(K.nuevos, true) || leer(K.recup) || RECUP_DEMO;
     ul.innerHTML = ''; l.forEach(function (c) { var li = document.createElement('li'); li.textContent = c; ul.appendChild(li); });
     var copiar = $('#copiar-codigos'), bajar = $('#bajar-codigos');
@@ -810,19 +904,79 @@
   }
   function flash() { var f = leer(K.flash, true); if (f) { borrar(K.flash, true); toast(f.m, f.t); } }
 
+  function protegerAccionesDemo(publica) {
+    var mensaje = 'Este módulo aún no está conectado a la API. No se guardaron cambios.';
+    if (!publica) {
+      var aviso = document.createElement('div');
+      aviso.className = 'alerta aviso';
+      aviso.setAttribute('role', 'status');
+      aviso.textContent = 'Las operaciones de datos de esta plantilla siguen en demostración y no se guardan en el servidor.';
+      body.insertBefore(aviso, body.firstChild);
+    }
+
+    document.addEventListener('submit', function (evento) {
+      var formulario = evento.target;
+      var flujo = formulario.getAttribute('data-flujo');
+      if (flujo === 'login' || flujo === 'clave-inicial') return;
+      evento.preventDefault();
+      evento.stopImmediatePropagation();
+      alerta(formulario, mensaje, 'aviso');
+    }, true);
+
+    document.addEventListener('click', function (evento) {
+      var objetivo = evento.target;
+      if (!objetivo.closest) return;
+      if (!objetivo.closest('[data-accion="eliminar"], [data-decision], [data-descargar-reporte], [data-reporte], [data-2fa-accion], [data-permiso="crear"], [data-permiso="actualizar"], [data-permiso="eliminar"], [data-permiso="ejecutar"]')) return;
+      evento.preventDefault();
+      evento.stopImmediatePropagation();
+      toast(mensaje, 'aviso');
+    }, true);
+  }
+
   /* ===================== Arranque ===================== */
   function arrancar() {
     var publica = body.hasAttribute('data-publica');
     var requiere = body.getAttribute('data-requiere');
-    var s = sesion();
+    CFG.demo = modoDemo();
+    $$('[data-demo-only]').forEach(function (el) { el.hidden = !CFG.demo; });
 
     // Botones "Cerrar sesión"
     $$('[data-salir]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); cerrarSesion('salir'); }); });
     // Entrar sin datos (modo demostración)
-    $$('[data-demo-entrar]').forEach(function (a) {
-      a.addEventListener('click', function (e) { e.preventDefault(); crearSesion({ email: 'admin@empresa.com', nombre: 'Administrador del Sistema', perfil: 'ADMIN' }); location.href = 'tablero.html'; });
-    });
+    if (CFG.demo) {
+      $$('[data-demo-entrar]').forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); crearSesion({ email: 'admin@empresa.com', nombre: 'Administrador del Sistema', perfil: 'ADMIN' }); location.href = 'tablero.html'; });
+      });
+    }
 
+    if (!publica && !CFG.demo) {
+      window.RrhhApi.get('/auth/me').then(function (respuesta) {
+        var usuario = respuesta && respuesta.user;
+        if (!usuario || !usuario.email || !usuario.role) throw new Error('Respuesta de sesión inválida.');
+        guardar(K.sesion, {
+          email: usuario.email,
+          nombre: usuario.name,
+          perfil: usuario.role,
+          inicio: ahora()
+        });
+        inicializarPagina(publica, requiere, sesion());
+      }).catch(function (error) {
+        console.error('No se pudo validar la sesión del servidor.', error);
+        if (error && error.status === 403 && pendiente() && pendiente().primerAcceso) {
+          location.replace('cambiar-clave-inicial.html');
+          return;
+        }
+        borrar(K.sesion); borrar(K.actividad);
+        location.replace('login.html?motivo=' + (error && error.status === 401 ? 'sesion' : 'api'));
+      });
+      return;
+    }
+
+    inicializarPagina(publica, requiere, sesion());
+  }
+
+  function inicializarPagina(publica, requiere, s) {
+    if (!CFG.demo) protegerAccionesDemo(publica);
     if (requiere === 'pendiente' && !pendiente()) { location.replace('login.html?motivo=vencida'); return; }
     if (requiere === 'pendiente-clave' && !(pendiente() && pendiente().claveCambiada)) { location.replace('login.html?motivo=vencida'); return; }
 
@@ -840,6 +994,7 @@
     }
     document.documentElement.classList.remove('verificando');
     iniciarFormularios(); rellenarParametros(); avisoMotivo(); pintarCodigos(); flash();
+    window.dispatchEvent(new CustomEvent('rrhh:pagina-lista'));
   }
 
   /* API pública para conectar con su backend */
@@ -857,5 +1012,37 @@
     }
   };
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrancar); else arrancar();
+  function cargarScript(src) {
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      script.src = src;
+      script.onload = resolve;
+      script.onerror = function () { reject(new Error('No se pudo cargar ' + src)); };
+      document.head.appendChild(script);
+    });
+  }
+
+  function cargarServicios() {
+    var config = window.RRHH_CONFIG ? Promise.resolve() : cargarScript('js/config.js');
+    return config.then(function () {
+      return window.RrhhApi ? null : cargarScript('js/services/api.js');
+    });
+  }
+
+  function iniciar() {
+    cargarServicios().then(arrancar).catch(function (error) {
+      console.error('No se pudo inicializar la capa de servicios.', error);
+      document.documentElement.classList.remove('verificando');
+      var aviso = $('#aviso-motivo');
+      if (aviso) {
+        aviso.className = 'alerta error';
+        aviso.textContent = 'No se pudo cargar la configuración de la aplicación o la capa de servicios.';
+        aviso.hidden = false;
+      } else if (!body.hasAttribute('data-publica')) {
+        location.replace('login.html?motivo=api');
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();

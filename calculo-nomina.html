@@ -90,8 +90,40 @@
 
 <main>
   <div class="migas"><a href="tablero.html">Inicio</a> / Nómina / <b>Cálculo de nómina</b></div>
-  <div class="pagina-titulo"><h1>Cálculo de nómina</h1><div></div></div>
-<section class="tarjeta"><h2>Parámetros del cálculo</h2><div class="fila" style="--c:3"><div><label for="c374">Periodo <i>*</i></label><select class="campo" id="c374" name="periodo" required><option>Diciembre 2026 – Quincena 1</option><option>Diciembre 2026 – Quincena 2</option></select></div><div><label for="c375">Departamento <i>*</i></label><select class="campo" id="c375" name="departamento" required><option>Todos</option><option>Cocina</option><option>Salón</option><option>Administración</option><option>Logística</option></select></div><div><label for="c376">Sucursal <i>*</i></label><select class="campo" id="c376" name="sucursal" required><option>Todas</option><option>Sucursal principal</option></select></div></div><div class="acciones"><button class="btn btn-p" type="button" data-permiso="ejecutar">Calcular nómina</button></div></section><section class="kpis"><article class="kpi"><span class="k-ico c2">＋</span><div><small>Total asignaciones</small><strong>$ 52.400</strong></div></article><article class="kpi"><span class="k-ico c3">－</span><div><small>Total deducciones</small><strong>$ 4.050</strong></div></article><article class="kpi"><span class="k-ico c1">＝</span><div><small>Neto a pagar</small><strong>$ 48.350</strong></div></article></section><section class="tarjeta"><h2>Detalle por empleado</h2><div class="toolbar"><div class="fin"><details class="exportar" data-permiso="ejecutar"><summary class="btn btn-s">⭳ Exportar ▾</summary><div class="exportar-menu"><a href="#" data-exportar="xlsx">Excel (.xlsx)</a><a href="#" data-exportar="csv">CSV (.csv)</a><a href="#" data-exportar="pdf">PDF / Imprimir</a></div></details></div></div><div class="scroll"><table><thead><tr><th>Empleado</th><th class="num">Sueldo</th><th class="num">Asignaciones</th><th class="num">Deducciones</th><th class="num">Neto</th></tr></thead><tbody><tr><td>María Pérez</td><td class="num">$ 160,00</td><td class="num">$ 25,00</td><td class="num">$ 8,00</td><td class="num">$ 177,00</td></tr><tr><td>José Rodríguez</td><td class="num">$ 150,00</td><td class="num">$ 25,00</td><td class="num">$ 7,50</td><td class="num">$ 167,50</td></tr><tr><td>Ana Gómez</td><td class="num">$ 165,00</td><td class="num">$ 40,00</td><td class="num">$ 8,25</td><td class="num">$ 196,75</td></tr></tbody><tfoot><tr><td>Total</td><td class="num">$ 475,00</td><td class="num">$ 90,00</td><td class="num">$ 23,75</td><td class="num">$ 541,25</td></tr></tfoot></table></div><div class="acciones"><a class="btn btn-s" href="#">Guardar borrador</a><a class="btn btn-p" href="#" data-permiso="ejecutar">Cerrar y generar recibos</a></div></section>
+  <div class="pagina-titulo"><h1>Cálculo de nómina</h1><div><a class="btn btn-s" href="recibos.html">Ver recibos</a></div></div>
+  <section class="tarjeta">
+    <h2>Parámetros del cálculo</h2>
+    <div class="fila" style="--c:4">
+      <div><label for="periodo-nomina">Periodo <i>*</i></label><select class="campo" id="periodo-nomina" name="periodo" data-nomina-control><option>Diciembre 2026 – Quincena 1</option><option>Diciembre 2026 – Quincena 2</option></select></div>
+      <div><label for="tipo-nomina">Tipo de nómina <i>*</i></label><select class="campo" id="tipo-nomina" name="tipo" data-nomina-control><option>Quincenal ordinaria</option><option>Semanal ordinaria</option><option>Mensual ordinaria</option><option>Bono extraordinario</option></select></div>
+      <div><label for="departamento-nomina">Departamento <i>*</i></label><select class="campo" id="departamento-nomina" name="departamento" data-nomina-control><option>Todos</option><option>Cocina</option><option>Salón</option><option>Administración</option><option>Logística</option></select></div>
+      <div><label for="sucursal-nomina">Sucursal <i>*</i></label><select class="campo" id="sucursal-nomina" name="sucursal" data-nomina-control><option>Todas</option><option>Sucursal principal</option></select></div>
+    </div>
+    <p>Estado: <span class="chip pend" data-nomina-estado>Sin calcular</span></p>
+    <div class="acciones">
+      <button class="btn btn-p" type="button" data-nomina-accion="calcular">Calcular nómina</button>
+      <button class="btn btn-s" type="button" data-nomina-accion="guardar">Guardar borrador</button>
+    </div>
+    <p class="meta-aud" data-nomina-mensaje role="status" aria-live="polite"></p>
+  </section>
+  <section class="kpis" aria-label="Resumen de nómina">
+    <article class="kpi"><span class="k-ico c2">＋</span><div><small>Total asignaciones</small><strong data-total-asignaciones>$ 0,00</strong></div></article>
+    <article class="kpi"><span class="k-ico c3">－</span><div><small>Total deducciones</small><strong data-total-deducciones>$ 0,00</strong></div></article>
+    <article class="kpi"><span class="k-ico c1">＝</span><div><small>Neto a pagar</small><strong data-total-neto>$ 0,00</strong></div></article>
+  </section>
+  <section class="tarjeta">
+    <h2>Detalle por empleado</h2>
+    <div class="scroll"><table class="resp">
+      <thead><tr><th>Empleado</th><th class="num">Sueldo</th><th class="num">Asignaciones</th><th class="num">Deducciones</th><th class="num">Neto</th></tr></thead>
+      <tbody data-nomina-detalle><tr><td colspan="5">Seleccione los parámetros y calcule la nómina.</td></tr></tbody>
+      <tfoot><tr><td>Total</td><td class="num" data-total-sueldos>$ 0,00</td><td class="num" data-total-asignaciones-tabla>$ 0,00</td><td class="num" data-total-deducciones-tabla>$ 0,00</td><td class="num" data-total-neto-tabla>$ 0,00</td></tr></tfoot>
+    </table></div>
+    <div class="acciones">
+      <button class="btn btn-s" type="button" data-nomina-accion="cerrar">Cerrar y generar recibos</button>
+      <a class="btn btn-m" href="recibos.html" data-nomina-recibos hidden>Ir a recibos generados</a>
+      <div data-nomina-transiciones></div>
+    </div>
+  </section>
 </main>
 
 <footer class="pie">
@@ -101,5 +133,6 @@
 
 <script src="js/seguridad.js"></script>
 <script src="js/tablas.js"></script>
+<script src="js/nomina.js"></script>
 </body>
 </html>

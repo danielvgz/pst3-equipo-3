@@ -19,11 +19,12 @@
       <p class="sub">Ingrese su correo y contraseña.</p>
       <div id="aviso-motivo" hidden></div>
       <form class="validar" novalidate data-flujo="login">
-        <div class="fila" style="--c:1"><div><label for="c707">Correo electrónico <i>*</i></label><input class="campo" id="c707" name="correo" type="email" value="" placeholder="usuario@empresa.com" maxlength="120" autocomplete="email" required autocomplete="username"></div><div><label for="c708">Contraseña <i>*</i></label><input class="campo" id="c708" name="clave" type="password" value="" placeholder="••••••••" minlength="8" maxlength="64" required autocomplete="current-password"></div></div>
+        <div class="fila" id="credenciales-login" style="--c:1"><div><label for="c707">Correo electrónico <i>*</i></label><input class="campo" id="c707" name="correo" type="email" value="" placeholder="usuario@empresa.com" maxlength="120" autocomplete="username" required></div><div><label for="c708">Contraseña <i>*</i></label><input class="campo" id="c708" name="clave" type="password" value="" placeholder="••••••••" minlength="8" maxlength="64" required autocomplete="current-password"></div></div>
+        <div class="fila" id="campo-codigo" hidden><div><label for="codigo-login">Código de verificación <i>*</i></label><input class="campo" id="codigo-login" name="codigo" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"></div></div>
         <button class="btn btn-p" type="submit">Ingresar</button>
         <div class="auth-links"><a href="recuperar-clave.html">¿Olvidó su contraseña?</a></div>
       </form>
-      <details class="demo-cuentas"><summary>Cuentas de demostración</summary>
+      <details class="demo-cuentas" data-demo-only hidden><summary>Cuentas de demostración</summary>
         <table><thead><tr><th>Correo</th><th>Clave</th><th>Perfil</th></tr></thead><tbody>
         <tr><td>admin@empresa.com</td><td>Admin2026!</td><td>ADMIN</td></tr>
         <tr><td>rrhh@empresa.com</td><td>Rrhh2026!</td><td>RRHH</td></tr>
@@ -38,6 +39,8 @@
     <div class="auth-pie">© 2026 NOMBRE DE LA EMPRESA · RRHH Admin v1.0</div>
   </section>
 </div>
+<script src="js/config.js"></script>
+<script src="js/services/api.js"></script>
 <script src="js/seguridad.js"></script>
 </body>
 </html>

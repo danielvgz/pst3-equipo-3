@@ -89,9 +89,38 @@
 </nav>
 
 <main>
-  <div class="migas"><a href="tablero.html">Inicio</a> / Nómina / <a href="recibos.html">Recibos de pago</a> / <b>Detalle: María Pérez</b></div>
-  <div class="pagina-titulo"><h1>Detalle: María Pérez</h1><div></div></div>
-<section class="tarjeta"><h2>Información del registro</h2><dl class="detalle"><div><dt>N.º</dt><dd>R-0451</dd></div><div><dt>Empleado</dt><dd>María Pérez</dd></div><div><dt>Periodo</dt><dd>Nov 2026 – Q2</dd></div><div><dt>Asignaciones</dt><dd>$ 185,00</dd></div><div><dt>Deducciones</dt><dd>$ 8,00</dd></div><div><dt>Neto</dt><dd>$ 177,00</dd></div><div><dt>Estado</dt><dd><span class="chip ok">Pagado</span></dd></div></dl></section><div class="acciones"><a class="btn btn-s" href="recibos.html">Volver</a><a class="btn btn-p" href="recibos-editar.html" data-permiso="actualizar">Editar</a></div>
+  <div class="migas"><a href="tablero.html">Inicio</a> / Nómina / <a href="recibos.html">Recibos de pago</a> / <b>Detalle del recibo</b></div>
+  <div class="pagina-titulo"><h1 data-recibo-titulo>Detalle del recibo</h1><div></div></div>
+  <section class="tarjeta" data-recibo-estatico>
+    <h2>Información del registro</h2>
+    <dl class="detalle">
+      <div><dt>N.º</dt><dd>R-0451</dd></div><div><dt>Empleado</dt><dd>María Pérez</dd></div>
+      <div><dt>Periodo</dt><dd>Nov 2026 – Q2</dd></div><div><dt>Tipo de nómina</dt><dd>Quincenal ordinaria</dd></div>
+      <div><dt>Asignaciones</dt><dd>$ 185,00</dd></div><div><dt>Deducciones</dt><dd>$ 8,00</dd></div>
+      <div><dt>Neto</dt><dd>$ 177,00</dd></div><div><dt>Estado</dt><dd><span class="chip ok">Pagado</span></dd></div>
+    </dl>
+    <h2>Detalle de conceptos</h2>
+    <div class="scroll"><table class="resp">
+      <thead><tr><th>Concepto</th><th>Tipo</th><th class="num">Monto</th></tr></thead>
+      <tbody><tr><td data-label="Concepto">Sueldo base</td><td data-label="Tipo">Asignación</td><td class="num" data-label="Monto">$ 160,00</td></tr><tr><td data-label="Concepto">Bono de asistencia</td><td data-label="Tipo">Asignación</td><td class="num" data-label="Monto">$ 25,00</td></tr><tr><td data-label="Concepto">Deducción legal</td><td data-label="Tipo">Deducción</td><td class="num" data-label="Monto">$ 8,00</td></tr></tbody>
+    </table></div>
+  </section>
+  <section class="tarjeta" data-recibo-dinamico hidden>
+    <h2>Información del registro</h2>
+    <dl class="detalle">
+      <div><dt>N.º</dt><dd data-recibo-numero></dd></div><div><dt>Empleado</dt><dd data-recibo-empleado></dd></div>
+      <div><dt>Periodo</dt><dd data-recibo-periodo></dd></div><div><dt>Tipo de nómina</dt><dd data-recibo-tipo></dd></div>
+      <div><dt>Asignaciones</dt><dd data-recibo-asignaciones></dd></div><div><dt>Deducciones</dt><dd data-recibo-deducciones></dd></div>
+      <div><dt>Neto</dt><dd data-recibo-neto></dd></div><div><dt>Estado</dt><dd><span data-recibo-estado></span></dd></div>
+    </dl>
+    <h2>Detalle de conceptos</h2>
+    <div class="scroll"><table class="resp">
+      <thead><tr><th>Concepto</th><th>Tipo</th><th class="num">Monto</th></tr></thead>
+      <tbody data-recibo-lineas></tbody>
+    </table></div>
+    <p class="alerta error" data-recibo-dinamico-error role="alert" hidden></p>
+  </section>
+  <div class="acciones"><a class="btn btn-s" href="recibos.html">Volver</a><a class="btn btn-p" href="recibos-editar.html" data-permiso="actualizar" data-recibo-editar>Editar</a></div>
 </main>
 
 <footer class="pie">
@@ -101,5 +130,6 @@
 
 <script src="js/seguridad.js"></script>
 <script src="js/tablas.js"></script>
+<script src="js/nomina-recibos.js"></script>
 </body>
 </html>
