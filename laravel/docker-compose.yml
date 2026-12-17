@@ -1,0 +1,174 @@
+name: rrhh-api
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: ${DB_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    ports:
+      - "${DB_FORWARD_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-postgres} -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+    restart: unless-stopped
+
+  schema-init:
+    image: postgres:17-alpine
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      PGUSER: ${DB_USERNAME:-postgres}
+      PGPASSWORD: ${DB_PASSWORD:-postgres}
+      PGDATABASE: ${DB_DATABASE:-db_pst_III}
+    volumes:
+      - ./db_pst.sql:/schema/db_pst.sql:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    command:
+      - sh
+      - -ec
+      - |
+        if ! psql -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname = '$$PGDATABASE'" | grep -q 1; then
+          createdb --maintenance-db=postgres "$$PGDATABASE"
+        fi
+        if [ "$$(psql -d "$$PGDATABASE" -tAc "SELECT to_regclass('public.sedes') IS NOT NULL")" != "t" ]; then
+          psql -d "$$PGDATABASE" --set=ON_ERROR_STOP=1 --file=/schema/db_pst.sql
+        fi
+
+  api-seed:
+    build:
+      context: .
+      target: dev
+    env_file: .env
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "false"
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE:-db_pst_III}
+      DB_USERNAME: ${DB_USERNAME:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      DB_SEARCH_PATH: public,seguridad
+      QUEUE_CONNECTION: sync
+      RRHH_USER_EMAIL: ${RRHH_USER_EMAIL:-}
+      RRHH_USER_PASSWORD: ${RRHH_USER_PASSWORD:-}
+      DIRECCION_USER_EMAIL: ${DIRECCION_USER_EMAIL:-}
+      DIRECCION_USER_PASSWORD: ${DIRECCION_USER_PASSWORD:-}
+      EMPLEADOS_USER_EMAIL: ${EMPLEADOS_USER_EMAIL:-}
+      EMPLEADOS_USER_PASSWORD: ${EMPLEADOS_USER_PASSWORD:-}
+    depends_on:
+      schema-init:
+        condition: service_completed_successfully
+    volumes:
+      - rrhh_storage:/var/www/html/storage
+    profiles: [dev-seed]
+    command: ["php", "artisan", "db:seed", "--class=RoleUsersSeeder", "--force"]
+
+  migrate:
+    build:
+      context: .
+      target: migrate
+    env_file: .env
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE:-db_pst_III}
+      DB_USERNAME: ${DB_USERNAME:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      DB_SEARCH_PATH: public,seguridad
+      QUEUE_CONNECTION: database
+    depends_on:
+      schema-init:
+        condition: service_completed_successfully
+    volumes:
+      - rrhh_storage:/var/www/html/storage
+    restart: "no"
+
+  app:
+    build:
+      context: .
+      target: app
+    env_file: .env
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE:-db_pst_III}
+      DB_USERNAME: ${DB_USERNAME:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      DB_SEARCH_PATH: public,seguridad
+      QUEUE_CONNECTION: database
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    volumes:
+      - rrhh_storage:/var/www/html/storage
+    restart: unless-stopped
+
+  queue:
+    build:
+      context: .
+      target: queue
+    env_file: .env
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE:-db_pst_III}
+      DB_USERNAME: ${DB_USERNAME:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      DB_SEARCH_PATH: public,seguridad
+      QUEUE_CONNECTION: database
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    volumes:
+      - rrhh_storage:/var/www/html/storage
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      target: web
+    ports:
+      - "${APP_PORT:-8080}:80"
+    depends_on:
+      app:
+        condition: service_started
+    restart: unless-stopped
+
+  frontend:
+    image: nginx:1.27-alpine
+    ports:
+      - "${FRONTEND_PORT:-8081}:80"
+    volumes:
+      - type: bind
+        source: ${RRHH_WEB_ROOT:-C:/laragon/www/rrhh-template_auth/rrhh-template}
+        target: /usr/share/nginx/html
+        read_only: true
+      - ./docker/frontend/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      web:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+    name: rrhh_api_pgdata
+  rrhh_storage:
